@@ -6,6 +6,12 @@ export interface SalesPage {
   generatedOutput: string;
   referenceImage?: string;
   templateUsed?: string;
+  /** Stores the edited component TSX code per section */
+  componentOverrides?: {
+    hero?: string;
+    section?: string;
+    footer?: string;
+  };
   createdAt: number;
 }
 

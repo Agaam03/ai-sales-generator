@@ -9,9 +9,14 @@ interface SalesPagePreviewProps {
   parsed?: ParsedOutput;
   isGenerating?: boolean;
   templateId?: string; // componentId from selected template
+  overrides?: {
+    hero?: string;
+    section?: string;
+    footer?: string;
+  };
 }
 
-export default function SalesPagePreview({ parsed, isGenerating, templateId }: SalesPagePreviewProps) {
+export default function SalesPagePreview({ parsed, isGenerating, templateId, overrides }: SalesPagePreviewProps) {
   if (isGenerating && (!parsed || !parsed.json)) {
     return (
       <div className="flex flex-col items-center justify-center h-[600px] bg-[#050505] rounded-xl border border-white/10">
@@ -25,7 +30,7 @@ export default function SalesPagePreview({ parsed, isGenerating, templateId }: S
 
   // If we have JSON data + a template selected → render the premium template
   if (parsed?.json && templateId) {
-    return <TemplateRenderer templateId={templateId} data={parsed.json} />;
+    return <TemplateRenderer templateId={templateId} data={parsed.json} overrides={overrides} />;
   }
 
   // If we have JSON but no template → use the default structured renderer

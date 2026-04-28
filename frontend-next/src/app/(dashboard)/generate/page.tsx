@@ -16,6 +16,7 @@ import { TEMPLATES } from '@/lib/templates';
 import type { Template } from '@/types';
 import { parseGeneratedOutput } from '@/lib/parser';
 import SalesPagePreview from '@/components/sales/SalesPagePreview';
+import { loadTemplateComponents } from '@/lib/loadTemplateCode';
 
 export default function GeneratePage() {
   const router = useRouter();
@@ -153,6 +154,15 @@ export default function GeneratePage() {
 
     setIsSaving(true);
     try {
+      // Load the template component code to save alongside the data
+      let componentOverrides: { hero?: string; section?: string; footer?: string } | undefined;
+      if (selectedTemplate?.componentId) {
+        const code = await loadTemplateComponents(selectedTemplate.componentId);
+        if (code) {
+          componentOverrides = code;
+        }
+      }
+
       const id = await createSalesPage({
         userId: user.uid,
         productName: formSnapshot.productName,
@@ -160,6 +170,7 @@ export default function GeneratePage() {
         generatedOutput: completion,
         referenceImage: referenceUrl || undefined,
         templateUsed: selectedTemplate?.id,
+        componentOverrides,
       });
       router.push(`/preview/${id}`);
     } catch (err) {
