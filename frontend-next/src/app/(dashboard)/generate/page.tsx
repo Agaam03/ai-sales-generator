@@ -74,11 +74,59 @@ export default function GeneratePage() {
   const handleFillMockData = () => {
     if (!formRef.current) return;
     const form = formRef.current;
-    (form.elements.namedItem('productName') as HTMLInputElement).value = "EcoTrack Analytics";
-    (form.elements.namedItem('description') as HTMLTextAreaElement).value = "A privacy-first analytics tool that helps ecommerce brands track user behavior without using cookies. It provides heatmaps, conversion funnels, and real-time active user tracking while remaining 100% GDPR compliant.";
-    (form.elements.namedItem('audience') as HTMLInputElement).value = "Ecommerce store owners, Digital Marketers";
-    (form.elements.namedItem('price') as HTMLInputElement).value = "$29/month";
-    (form.elements.namedItem('tone') as HTMLSelectElement).value = "professional";
+
+    const mockDataSets = [
+      {
+        productName: "EcoTrack Analytics",
+        description: "A privacy-first analytics tool that helps ecommerce brands track user behavior without using cookies. It provides heatmaps, conversion funnels, and real-time active user tracking while remaining 100% GDPR compliant.",
+        audience: "Ecommerce store owners, Digital Marketers",
+        price: "$29/month",
+        tone: "professional"
+      },
+      {
+        productName: "ZenSleep AI",
+        description: "An intelligent sleep assistant that uses biofeedback and ambient soundscapes to help high-stress professionals fall asleep in under 10 minutes. Includes morning readiness scores and personalized wind-down routines.",
+        audience: "Busy executives, Stressed remote workers",
+        price: "$9.99/month",
+        tone: "friendly"
+      },
+      {
+        productName: "CodeGuard Pro",
+        description: "Automated security auditing that integrates directly into your CI/CD pipeline. It detects vulnerabilities in real-time, suggests instant fixes, and ensures your production code meets enterprise-grade security standards.",
+        audience: "Software Engineers, DevOps Teams",
+        price: "$49/developer",
+        tone: "professional"
+      },
+      {
+        productName: "FitFuel Gourmet",
+        description: "Chef-prepared, nutritionist-approved meals delivered fresh to your door. Tailored specifically for your fitness goals, whether you're bulking, cutting, or just maintaining a healthy lifestyle without the prep time.",
+        audience: "Athletes, Fitness Enthusiasts, Busy Parents",
+        price: "$12/meal",
+        tone: "enthusiastic"
+      },
+      {
+        productName: "NomadVPN Ultra",
+        description: "The only VPN built for digital nomads. Features specialized 'Work-Safe' servers that bypass corporate firewalls and provide ultra-low latency for Zoom and Slack, even in the most remote locations.",
+        audience: "Digital Nomads, Remote Workers, Travelers",
+        price: "$5/month",
+        tone: "urgent"
+      },
+      {
+        productName: "Artify AI Studio",
+        description: "Transform your smartphone photos into museum-quality digital masterpieces. Using advanced neural style transfer, Artify applies the brushstrokes of history's greatest painters to your modern memories.",
+        audience: "Content Creators, Photography Hobbyists",
+        price: "$19 one-time",
+        tone: "storytelling"
+      }
+    ];
+
+    const randomSet = mockDataSets[Math.floor(Math.random() * mockDataSets.length)];
+
+    (form.elements.namedItem('productName') as HTMLInputElement).value = randomSet.productName;
+    (form.elements.namedItem('description') as HTMLTextAreaElement).value = randomSet.description;
+    (form.elements.namedItem('audience') as HTMLInputElement).value = randomSet.audience;
+    (form.elements.namedItem('price') as HTMLInputElement).value = randomSet.price;
+    (form.elements.namedItem('tone') as HTMLSelectElement).value = randomSet.tone;
   };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -94,7 +142,6 @@ export default function GeneratePage() {
     };
 
     if (referenceUrl) body.referenceImage = referenceUrl;
-    if (selectedTemplate) body.templatePrompt = selectedTemplate.prompt;
     body.aiProvider = aiProvider;
 
     setFormSnapshot(body);
@@ -336,10 +383,13 @@ export default function GeneratePage() {
                   {completion}
                 </pre>
               ) : (
-                <SalesPagePreview
-                  parsed={parsed || undefined}
-                  isGenerating={isLoading}
-                />
+                <div className="relative h-[85vh] overflow-y-auto rounded-xl border border-white/10">
+                  <SalesPagePreview
+                    parsed={parsed || undefined}
+                    isGenerating={isLoading}
+                    templateId={selectedTemplate?.componentId}
+                  />
+                </div>
               )
             ) : (
               <div className="flex items-center justify-center py-12 text-[#505050] gap-2">

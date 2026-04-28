@@ -17,15 +17,33 @@ export interface SalesPageInput {
   tone: string;
   price?: string;
   referenceImage?: string;
-  templatePrompt?: string;
 }
 
 export interface Template {
   id: string;
   name: string;
   description: string;
-  prompt: string;
   icon: string;
   color: string;
   gif?: string;
+  componentId: string; // maps to folder name under src/components/template/
+}
+
+// JSON contract between AI and templates
+export interface StructuredSalesData {
+  brandName: string;
+  headline: string;
+  subHeadline: string;
+  description: string;
+  benefits: string[];
+  features: { title: string; description: string }[];
+  socialProof: { quote: string; author: string; role: string }[];
+  pricing: {
+    plan: string;
+    price: string;
+    period?: string;
+    features: string[];
+  };
+  cta: string;
+  navLinks: string[];
 }

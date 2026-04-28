@@ -13,6 +13,14 @@ import { parseGeneratedOutput } from '@/lib/parser';
 import { exportToNextjs } from '@/lib/exportNextjs';
 import SalesPagePreview from '@/components/sales/SalesPagePreview';
 import { updateSalesPage } from '@/lib/db';
+import { TEMPLATES } from '@/lib/templates';
+
+/** Resolve a template `id` (e.g. "velorah") to its `componentId` (folder name). */
+function resolveComponentId(templateUsed?: string): string | undefined {
+  if (!templateUsed) return undefined;
+  const tmpl = TEMPLATES.find(t => t.id === templateUsed || t.componentId === templateUsed);
+  return tmpl?.componentId;
+}
 
 export default function PreviewPage() {
   const params = useParams();
@@ -50,6 +58,10 @@ export default function PreviewPage() {
     return parseGeneratedOutput(page.generatedOutput);
   }, [page]);
 
+  const resolvedTemplateId = useMemo(() => {
+    return resolveComponentId(page?.templateUsed);
+  }, [page?.templateUsed]);
+
   const handleEdit = async () => {
     if (!editInstruction || !page?.generatedOutput || !auth.currentUser || !page.id) return;
     setIsEditing(true);
@@ -58,7 +70,6 @@ export default function PreviewPage() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          sectionType: 'Whole Page HTML',
           content: page.generatedOutput,
           instruction: editInstruction
         })
@@ -138,7 +149,9 @@ export default function PreviewPage() {
           {page.generatedOutput}
         </pre>
       ) : (
-        <SalesPagePreview parsed={parsed} />
+        <div className="relative h-[85vh] overflow-y-auto rounded-xl border border-[#C0E1D2]">
+          <SalesPagePreview parsed={parsed} templateId={resolvedTemplateId} />
+        </div>
       )}
     </div>
   );

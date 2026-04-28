@@ -18,7 +18,6 @@ export async function POST(req: Request) {
       tone,
       price,
       referenceImage,
-      templatePrompt,
       aiProvider,
     } = data;
 
@@ -39,7 +38,7 @@ export async function POST(req: Request) {
       referenceImage,
     });
 
-    const systemPrompt = buildSystemPrompt(templatePrompt, price);
+    const systemPrompt = buildSystemPrompt();
 
     const modelToUse = aiProvider === 'gemini'
       ? google('gemini-2.0-flash-lite-preview-02-05')
@@ -52,7 +51,7 @@ export async function POST(req: Request) {
       system: systemPrompt,
       prompt: userPrompt,
       // @ts-ignore
-      maxTokens: 8000,
+      maxTokens: 2000,
     });
 
     return result.toTextStreamResponse();
@@ -66,7 +65,7 @@ export async function POST(req: Request) {
     return new Response(
       JSON.stringify({
         error: message,
-        hint: "Check if OPENROUTER_API_KEY is valid and the model is available. Try visiting https://openrouter.ai/models to verify.",
+        hint: "Check if your API key is valid and the model is available.",
       }),
       {
         status: statusCode,
