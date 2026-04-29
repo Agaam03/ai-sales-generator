@@ -7,6 +7,9 @@ import { Button } from '@/components/ui/Button';
 import { useAuth } from '@/context/AuthContext';
 import { getSalesPages, deleteSalesPage } from '@/lib/db';
 import type { SalesPage } from '@/types';
+import { parseGeneratedOutput } from '@/lib/parser';
+import TemplateRenderer from '@/components/sales/TemplateRenderer';
+import { TEMPLATES } from '@/lib/templates';
 
 export default function HistoryPage() {
   const { user } = useAuth();
@@ -44,6 +47,12 @@ export default function HistoryPage() {
       setDeletingId(null);
     }
   };
+  
+  function resolveComponentId(templateUsed?: string): string {
+    if (!templateUsed) return 'velorah';
+    const tmpl = TEMPLATES.find(t => t.id === templateUsed || t.componentId === templateUsed);
+    return tmpl?.componentId || 'velorah';
+  }
 
   return (
     <div className="space-y-6">
@@ -74,16 +83,29 @@ export default function HistoryPage() {
         </div>
       ) : (
         <div className="grid gap-4">
-          {pages.map((page) => (
-            <div
-              key={page.id}
-              className="bg-white rounded-2xl shadow-sm border border-[#C0E1D2] p-5 hover:border-[#7DA78C] transition-colors"
-            >
-              <div className="flex items-start justify-between">
-                <div className="flex-1 min-w-0">
-                  <h3 className="font-semibold text-[#0e1311] truncate">
-                    {page.productName}
-                  </h3>
+          {pages.map((page) => {
+            const parsed = parseGeneratedOutput(page.generatedOutput);
+            const resolvedId = resolveComponentId(page.templateUsed);
+            
+            return (
+              <div
+                key={page.id}
+                className="bg-white rounded-2xl shadow-sm border border-[#C0E1D2] p-5 hover:border-[#7DA78C] transition-colors"
+              >
+                <div className="flex items-center justify-between gap-5">
+                  {/* Real Website Preview */}
+                  <div className="w-40 h-28 rounded-xl bg-black overflow-hidden relative shrink-0 border border-[#C0E1D2]/60 hidden md:block shadow-sm">
+                    <div className="absolute top-0 left-0 w-[1200px] h-[840px] origin-top-left scale-[0.1333] pointer-events-none transform-[translate3d(0,0,0)]">
+                      {parsed.json && (
+                        <TemplateRenderer templateId={resolvedId} data={parsed.json as any} />
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="flex-1 min-w-0">
+                    <h3 className="font-semibold text-[#0e1311] truncate text-base">
+                      {page.productName}
+                    </h3>
                   <div className="mt-1 flex items-center flex-wrap gap-3 text-sm text-[#505050]">
                     <span className="flex items-center gap-1">
                       <Clock className="h-3.5 w-3.5" />
@@ -132,8 +154,9 @@ export default function HistoryPage() {
                   </Button>
                 </div>
               </div>
-            </div>
-          ))}
+              </div>
+            );
+          })}
         </div>
       )}
     </div>

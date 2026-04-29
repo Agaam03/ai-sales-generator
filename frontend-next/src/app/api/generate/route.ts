@@ -3,9 +3,8 @@ import { openrouter, constructUserPrompt, buildSystemPrompt } from "@/lib/ai";
 import { createGroq } from '@ai-sdk/groq';
 import { google } from '@ai-sdk/google';
 
-const groq = createGroq({
-  apiKey: process.env.GROQ_API_KEY,
-});
+const groq1 = createGroq({ apiKey: process.env.GROQ_API_KEY_1 || process.env.GROQ_API_KEY });
+const groq2 = createGroq({ apiKey: process.env.GROQ_API_KEY_2 });
 
 export async function POST(req: Request) {
   try {
@@ -42,19 +41,29 @@ export async function POST(req: Request) {
 
     const systemPrompt = buildSystemPrompt(templateId === 'custom' ? 'custom' : 'standard', customTheme);
 
-    const modelToUse = aiProvider === 'gemini'
-      ? google('gemini-2.0-flash-lite-preview-02-05')
-      : aiProvider === 'groq'
-        ? groq("llama-3.3-70b-versatile")
-        : openrouter("qwen/qwen3.5-plus-20260420");
-
-    const result = await streamText({
-      model: modelToUse,
-      system: systemPrompt,
-      prompt: userPrompt,
-      // @ts-ignore
-      maxTokens: 2000,
-    });
+    let result;
+    try {
+      result = await streamText({
+        model: groq1("llama-3.3-70b-versatile"),
+        system: systemPrompt,
+        prompt: userPrompt,
+        // @ts-ignore
+        maxTokens: 8000,
+      });
+    } catch (error: any) {
+      console.warn("Groq Key 1 limited/failed. Falling back to Key 2.", error);
+      if (process.env.GROQ_API_KEY_2) {
+        result = await streamText({
+          model: groq2("llama-3.3-70b-versatile"),
+          system: systemPrompt,
+          prompt: userPrompt,
+          // @ts-ignore
+          maxTokens: 8000,
+        });
+      } else {
+        throw error;
+      }
+    }
 
     return result.toTextStreamResponse();
   } catch (error: any) {

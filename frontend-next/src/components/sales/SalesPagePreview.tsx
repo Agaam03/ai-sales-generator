@@ -30,7 +30,7 @@ export default function SalesPagePreview({ parsed, isGenerating, templateId, ove
 
   // If we have JSON data + a template selected → render the premium template
   if (parsed?.json && templateId) {
-    return <TemplateRenderer templateId={templateId} data={parsed.json} overrides={overrides} />;
+    return <TemplateRenderer templateId={templateId} data={parsed.json} overrides={overrides} isGenerating={isGenerating} />;
   }
 
   // If we have JSON but no template → use the default structured renderer

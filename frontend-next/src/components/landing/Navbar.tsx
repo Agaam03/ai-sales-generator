@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { Menu, Heart, X, User } from "lucide-react";
+import Link from "next/link";
 import gsap from "gsap";
 
 export const Navbar = () => {
@@ -92,9 +93,11 @@ export const Navbar = () => {
 
           <div className="flex items-center gap-4 shrink-0">
             <div className="hidden md:block">
-              <button className="bg-[var(--foreground)] text-[var(--background)] px-5 py-2.5 rounded-full text-sm font-medium hover:bg-[var(--text-secondary)] transition-colors">
-                Login
-              </button>
+              <Link href="/login">
+                <button className="bg-[var(--foreground)] text-[var(--background)] px-5 py-2.5 rounded-full text-sm font-medium hover:bg-[var(--text-secondary)] transition-colors">
+                  Login
+                </button>
+              </Link>
             </div>
             <button
               className="md:hidden p-2 text-[var(--foreground)]"
@@ -106,7 +109,7 @@ export const Navbar = () => {
           </div>
         </nav>
       </div>
-
+ 
       {mobileMenuOpen && (
         <div className="fixed inset-0 z-50 bg-[var(--background)] p-6 pt-8 flex flex-col items-center">
           <div className="w-full flex justify-end mb-8">
@@ -119,9 +122,11 @@ export const Navbar = () => {
             <a href="#" onClick={() => setMobileMenuOpen(false)}>Tentang</a>
             <a href="#" onClick={() => setMobileMenuOpen(false)}>Layanan</a>
             <a href="#" onClick={() => setMobileMenuOpen(false)}>Hasil</a>
-            <button className="mt-8 bg-[var(--foreground)] text-[var(--background)] px-8 py-3 rounded-full text-lg w-full">
-                Login
-            </button>
+            <Link href="/login" className="w-full mt-8" onClick={() => setMobileMenuOpen(false)}>
+              <button className="bg-[var(--foreground)] text-[var(--background)] px-8 py-3 rounded-full text-lg w-full">
+                  Login
+              </button>
+            </Link>
           </div>
         </div>
       )}

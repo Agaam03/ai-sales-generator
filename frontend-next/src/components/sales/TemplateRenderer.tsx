@@ -18,6 +18,7 @@ const templateMap: Record<string, React.LazyExoticComponent<React.ComponentType<
 interface TemplateRendererProps {
   templateId: string;
   data: StructuredSalesData;
+  isGenerating?: boolean;
   overrides?: {
     hero?: string;
     section?: string;
@@ -25,7 +26,7 @@ interface TemplateRendererProps {
   };
 }
 
-export default function TemplateRenderer({ templateId, data, overrides }: TemplateRendererProps) {
+export default function TemplateRenderer({ templateId, data, overrides, isGenerating }: TemplateRendererProps) {
   const hasOverrides = !!(overrides && (overrides.hero || overrides.section || overrides.footer));
   
   if (hasOverrides) {
@@ -38,11 +39,11 @@ export default function TemplateRenderer({ templateId, data, overrides }: Templa
           </div>
         }
       >
-        <div className="w-full rounded-xl overflow-hidden shadow-2xl border border-white/10 bg-black transform-[translate3d(0,0,0)]">
+        <div className="w-full text-white rounded-xl overflow-hidden shadow-2xl border border-white/10 bg-[#0d1117] transform-[translate3d(0,0,0)]">
           <div className="flex flex-col min-h-screen">
-             {overrides.hero && <DynamicRenderer code={overrides.hero} data={data} />}
-             {overrides.section && <DynamicRenderer code={overrides.section} data={data} />}
-             {overrides.footer && <DynamicRenderer code={overrides.footer} data={data} />}
+              {overrides.hero && <DynamicRenderer code={overrides.hero} data={data} isGenerating={isGenerating} />}
+              {overrides.section && <DynamicRenderer code={overrides.section} data={data} isGenerating={isGenerating} />}
+              {overrides.footer && <DynamicRenderer code={overrides.footer} data={data} isGenerating={isGenerating} />}
           </div>
         </div>
       </Suspense>

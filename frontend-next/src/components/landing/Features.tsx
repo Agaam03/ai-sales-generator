@@ -4,7 +4,7 @@ import { CheckCircle2, ChevronRight } from 'lucide-react';
 export const Features = () => {
   return (
     <section className="py-24 bg-[var(--background)] relative">
-      <div className="absolute inset-0 bg-white/40"></div>
+      <div className="absolute inset-0 bg-white"></div>
       <div className="max-w-[1440px] mx-auto px-6 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Card 1 */}

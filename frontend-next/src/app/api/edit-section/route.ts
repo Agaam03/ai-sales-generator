@@ -15,12 +15,8 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: 'Missing instruction' }, { status: 400 });
     }
 
-    const apiKey = process.env.GROQ_API_KEY;
-    if (!apiKey) {
-      return NextResponse.json({ error: 'Missing GROQ_API_KEY' }, { status: 500 });
-    }
-
-    const groq = createGroq({ apiKey });
+    const groq1 = createGroq({ apiKey: process.env.GROQ_API_KEY_1 || process.env.GROQ_API_KEY });
+    const groq2 = createGroq({ apiKey: process.env.GROQ_API_KEY_2 });
 
     // ─── Mode: Component (edit React TSX file) ───
     if (mode === 'component') {
@@ -67,14 +63,30 @@ IMPORTANT RULES:
 8. Always start the file with 'use client';
 9. Return the COMPLETE file content, not just a snippet.`;
 
-      const { text } = await generateText({
-        model: groq('llama-3.3-70b-versatile'),
-        prompt: systemPrompt,
-        temperature: 0.7,
-      });
+      let textResponse = '';
+      try {
+        const { text } = await generateText({
+          model: groq1('llama-3.3-70b-versatile'),
+          prompt: systemPrompt,
+          temperature: 0.7,
+        });
+        textResponse = text;
+      } catch (error: any) {
+        console.warn("Groq Key 1 limited/failed for edit. Falling back to Key 2.", error);
+        if (process.env.GROQ_API_KEY_2) {
+          const { text } = await generateText({
+            model: groq2('llama-3.3-70b-versatile'),
+            prompt: systemPrompt,
+            temperature: 0.7,
+          });
+          textResponse = text;
+        } else {
+          throw error;
+        }
+      }
 
       // Clean the AI response
-      let cleanCode = text.trim();
+      let cleanCode = textResponse.trim();
       if (cleanCode.startsWith('```')) {
         cleanCode = cleanCode.replace(/^```(?:tsx|typescript|jsx)?\s*\n?/, '').replace(/\n?\s*```$/, '');
       }
@@ -128,13 +140,29 @@ IMPORTANT RULES:
 3. Keep the exact same JSON schema/structure. Only modify the values as needed.
 4. Make sure the output is valid, parseable JSON.`;
 
-    const { text } = await generateText({
-      model: groq('llama-3.3-70b-versatile'),
-      prompt: systemPrompt,
-      temperature: 0.7,
-    });
+    let textResponse = '';
+    try {
+      const { text } = await generateText({
+        model: groq1('llama-3.3-70b-versatile'),
+        prompt: systemPrompt,
+        temperature: 0.7,
+      });
+      textResponse = text;
+    } catch (error: any) {
+      console.warn("Groq Key 1 limited/failed for JSON edit. Falling back to Key 2.", error);
+      if (process.env.GROQ_API_KEY_2) {
+        const { text } = await generateText({
+          model: groq2('llama-3.3-70b-versatile'),
+          prompt: systemPrompt,
+          temperature: 0.7,
+        });
+        textResponse = text;
+      } else {
+        throw error;
+      }
+    }
 
-    let cleanText = text.trim();
+    let cleanText = textResponse.trim();
     if (cleanText.startsWith('```')) {
       cleanText = cleanText.replace(/^```(?:json)?\s*/, '').replace(/\s*```$/, '');
     }

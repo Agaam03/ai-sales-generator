@@ -328,25 +328,7 @@ export default function GeneratePage() {
             />
           </div>
 
-          <div className="w-full">
-            <label
-              htmlFor="aiProvider"
-              className="block text-sm font-medium text-[#0e1311]/70 mb-1"
-            >
-              AI Model Provider
-            </label>
-            <select
-              id="aiProvider"
-              value={aiProvider}
-              onChange={(e) => setAiProvider(e.target.value as 'groq' | 'openrouter' | 'gemini')}
-              disabled={isLoading}
-              className="flex h-10 w-full rounded-md border border-[#C0E1D2] bg-white px-3 py-2 text-sm text-[#0e1311] focus:outline-none focus:ring-2 focus:ring-[#7DA78C] focus:border-[#7DA78C] disabled:opacity-50"
-            >
-              <option value="groq">GroqCloud (Llama 4 Scout)</option>
-              <option value="openrouter">OpenRouter (Free Models)</option>
-              <option value="gemini">Google Gemini Pro</option>
-            </select>
-          </div>
+
 
           {selectedTemplate?.id === 'custom' && (
             <div className="w-full animate-fade-in">

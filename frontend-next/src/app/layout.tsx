@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Schibsted_Grotesk, Inter, Noto_Sans } from "next/font/google";
+import { Plus_Jakarta_Sans, Schibsted_Grotesk, Inter, Noto_Sans, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { AuthProvider } from "@/context/AuthContext";
 
@@ -12,6 +12,13 @@ const jakarta = Plus_Jakarta_Sans({
   preload: true,
   fallback: ["sans-serif"],
   adjustFontFallback: true,
+});
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-space",
+  weight: ["300", "400", "500", "600", "700"],
+  display: "swap",
 });
 
 // Hero-only fonts
@@ -48,14 +55,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${jakarta.variable} ${schibsted.variable} ${inter.variable} ${notoSans.variable} h-full antialiased`} data-scroll-behavior="smooth">
+    <html lang="en" className={`${jakarta.variable} ${schibsted.variable} ${inter.variable} ${notoSans.variable} ${spaceGrotesk.variable} h-full antialiased`} data-scroll-behavior="smooth">
       <head>
         <link
           href="https://fonts.googleapis.com/css2?family=Fustat:wght@400;500;600;700&display=swap"
           rel="stylesheet"
         />
       </head>
-      <body className="min-h-full flex flex-col font-(family-name:--font-jakarta)">
+      <body className="min-h-full flex flex-col font-sans">
         <AuthProvider>{children}</AuthProvider>
       </body>
     </html>

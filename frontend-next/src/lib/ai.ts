@@ -1,5 +1,6 @@
 import { createOpenAI } from "@ai-sdk/openai";
 import type { SalesPageInput } from "@/types";
+import { DESIGN_SYSTEM_PROMPT } from "./customPrompt";
 
 export const openrouter = createOpenAI({
   baseURL: "https://openrouter.ai/api/v1",
@@ -44,38 +45,6 @@ IMPORTANT RULES:
 - The brandName should be concise (1-2 words max).
 - Return ONLY the raw JSON. No markdown, no explanation, no wrapping. Start with { and end with }.`;
 
-export const DESIGN_SYSTEM_PROMPT = `You are a world-class Full-Stack Developer and UI Designer specializing in Next.js, React, and Tailwind CSS.
-Your goal is to generate a unique, high-converting landing page.
-
-You MUST output a valid JSON object containing both the CONTENT and the CODE for the components.
-
-JSON Schema:
-{
-  "brandName": "A short, punchy brand name.",
-  "headline": "A bold main headline.",
-  "subHeadline": "A supportive sub-headline.",
-  "description": "A persuasive introduction.",
-  "benefits": ["Benefit 1", "Benefit 2", "Benefit 3", "Benefit 4"],
-  "features": [{ "title": "Title", "description": "Desc" }, ...],
-  "socialProof": [{ "quote": "Quote", "author": "Name", "role": "Role" }, ...],
-  "pricing": { "plan": "Name", "price": "Price", "features": ["Feature 1", ...] },
-  "cta": "CTA Text",
-  "navLinks": ["Link 1", ...],
-  
-  "heroCode": "Full React TSX code for a Hero component. Must be 'use client'. Props: { data: StructuredSalesData }. Import type from '../../../../types'. Use Tailwind CSS and Lucide icons.",
-  "sectionCode": "Full React TSX code for a main Section (Features/Benefits). Same rules as heroCode.",
-  "footerCode": "Full React TSX code for a Footer component. Same rules as heroCode."
-}
-
-RULES FOR CODE GENERATION:
-1. Use 'use client'; at the top.
-2. Import type: import type { StructuredSalesData } from '../../../../types';
-3. Use Lucide React for icons (e.g., import { Sparkles } from 'lucide-react').
-4. Use Tailwind CSS for ALL styling. Make it look premium, modern, and unique.
-5. Use animations (framer-motion is NOT available here, use Tailwind transitions/animations).
-6. Ensure the code is valid TSX and matches the props interface.
-7. Return ONLY the raw JSON.`;
-
 export const constructUserPrompt = (data: SalesPageInput): string => {
   let prompt = `Generate sales page copy with these details:
 
@@ -95,15 +64,22 @@ Price: ${data.price || "Not specified — suggest a competitive price"}`;
 
 export const buildSystemPrompt = (mode: 'standard' | 'custom' = 'standard', theme?: string): string => {
   if (mode === 'custom') {
-    let themeInstruction = "Use a premium, modern theme palette of your choice.";
-    if (theme === 'sage-green') themeInstruction = "Use a premium 'White & Sage Green' color palette (Sage Green accent #7DA78C, soft white background).";
-    else if (theme === 'sunset-orange') themeInstruction = "Use a dark 'Black & Sunset Orange' color palette (deep black background, vibrant sunset orange accents).";
-    else if (theme === 'ocean-blue') themeInstruction = "Use a calming 'Ocean Blue & Teal' color palette.";
-    else if (theme === 'midnight-purple') themeInstruction = "Use a cyberpunk 'Midnight Purple & Neon Pink' color palette.";
-    else if (theme === 'dark-minimal') themeInstruction = "Use a clean 'Minimalist Monochrome Dark' color palette.";
-    else if (theme === 'random') themeInstruction = "Choose a completely random, breathtaking color palette of your choice.";
+    let themeInstruction = "Use standard modern visual designs.";
+    if (theme === 'sage-green') {
+      themeInstruction = "Use a premium 'White & Sage Green' aesthetic. Apply Tailwind utility variables like bg-[var(--sage-accent)], text-[var(--sage-accent)], bg-[var(--sage-light)], and bg-[var(--background)].";
+    } else if (theme === 'sunset-orange') {
+      themeInstruction = "Use a dark 'Black & Sunset Orange' palette. Use hex values like deep slate backgrounds (#0b0f19), dark charcoal (#151c2c), and bright sunset orange highlights (#ff5a1f).";
+    } else if (theme === 'ocean-blue') {
+      themeInstruction = "Use a clean 'Ocean Blue & Teal' aesthetic. Utilize deep ocean blue (#0d2a4a), soft aqua teal (#14b8a6), and white text contrast.";
+    } else if (theme === 'midnight-purple') {
+      themeInstruction = "Use a cyber 'Midnight Purple & Neon Pink' palette. Deep dark purples (#120129), glowing neon magenta (#f43f5e), and indigo accents.";
+    } else if (theme === 'dark-minimal') {
+      themeInstruction = "Use an ultra-minimal 'Monochrome Dark' design. Pitch black (#000000), obsidian gray (#121212), clean white borders and text.";
+    } else if (theme === 'random') {
+      themeInstruction = "Surprise the user! Choose ANY high-converting, gorgeous, highly professional color theme palette combination.";
+    }
     
-    return `${DESIGN_SYSTEM_PROMPT}\n\nCOLOR THEME INSTRUCTION:\n- ${themeInstruction}\n- Ensure the components reflect this aesthetic naturally across Tailwind classes.`;
+    return `${DESIGN_SYSTEM_PROMPT}\n\nCOLOR THEME INSTRUCTION:\n- ${themeInstruction}\n- Ensure the generated components strictly reflect this aesthetic naturally across Tailwind classes using CSS variables or specific hex pairs.`;
   }
   return BASE_SYSTEM_PROMPT;
 };
