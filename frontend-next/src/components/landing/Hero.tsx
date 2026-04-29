@@ -1,158 +1,60 @@
-"use client";
+import React from 'react';
+import { ArrowUpRight } from 'lucide-react';
 
-import { useRef, useEffect, useCallback } from "react";
-import {
-  Star,
-  ArrowUp,
-  Paperclip,
-  Mic,
-  Search,
-  Sparkles,
-} from "lucide-react";
-
-/* ─── Video Background with custom JS fade ─── */
-function VideoBackground() {
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const opacityRef = useRef(0);
-  const rafRef = useRef<number | null>(null);
-  const fadingOutRef = useRef(false);
-
-  const cancelAnim = useCallback(() => {
-    if (rafRef.current !== null) {
-      cancelAnimationFrame(rafRef.current);
-      rafRef.current = null;
-    }
-  }, []);
-
-  const fadeTo = useCallback(
-    (target: number, durationMs: number, onDone?: () => void) => {
-      cancelAnim();
-      const start = opacityRef.current;
-      const startTime = performance.now();
-
-      const step = (now: number) => {
-        const elapsed = now - startTime;
-        const progress = Math.min(elapsed / durationMs, 1);
-        const current = start + (target - start) * progress;
-        opacityRef.current = current;
-        if (videoRef.current) {
-          videoRef.current.style.opacity = String(current);
-        }
-        if (progress < 1) {
-          rafRef.current = requestAnimationFrame(step);
-        } else {
-          rafRef.current = null;
-          onDone?.();
-        }
-      };
-
-      rafRef.current = requestAnimationFrame(step);
-    },
-    [cancelAnim]
-  );
-
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-
-    const handlePlay = () => {
-      fadingOutRef.current = false;
-      fadeTo(1, 250);
-    };
-
-    const handleTimeUpdate = () => {
-      if (!video || fadingOutRef.current) return;
-      const remaining = video.duration - video.currentTime;
-      if (remaining <= 0.55) {
-        fadingOutRef.current = true;
-        fadeTo(0, 250);
-      }
-    };
-
-    const handleEnded = () => {
-      cancelAnim();
-      opacityRef.current = 0;
-      if (video) video.style.opacity = "0";
-      setTimeout(() => {
-        if (video) {
-          video.currentTime = 0;
-          video.play();
-        }
-      }, 100);
-    };
-
-    video.addEventListener("play", handlePlay);
-    video.addEventListener("timeupdate", handleTimeUpdate);
-    video.addEventListener("ended", handleEnded);
-
-    return () => {
-      cancelAnim();
-      video.removeEventListener("play", handlePlay);
-      video.removeEventListener("timeupdate", handleTimeUpdate);
-      video.removeEventListener("ended", handleEnded);
-    };
-  }, [fadeTo, cancelAnim]);
-
+export const Hero = () => {
   return (
-    <video
-      ref={videoRef}
-      autoPlay
-      muted
-      playsInline
-      className="absolute inset-0 w-full h-full object-cover z-0"
-      style={{ opacity: 0 }}
-    >
-      <source src="/assets/hero.mp4" type="video/mp4" />
-    </video>
-  );
-}
+    <header className="max-w-[1440px] mx-auto px-6 pt-16 pb-24 md:pt-24 lg:pt-32 flex items-center">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+        {/* Left Text */}
+        <div className="max-w-2xl">
+          <h1 className="font-display text-5xl md:text-6xl lg:text-[72px] leading-[1.1] font-semibold text-[var(--text-primary)] tracking-tight mb-6">
+            Menghasilkan prospek berkualitas <br />
+            <span className="text-cinematic-italic text-6xl md:text-7xl lg:text-[84px] tracking-normal font-normal">secara Otomatis.</span>
+          </h1>
+          <p className="text-lg text-[var(--text-secondary)] mb-10 leading-relaxed max-w-xl">
+            Kami mengubah cold outreach Anda menjadi mesin konversi tinggi. Dari pencarian prospek hingga personalisasi email, AI kami membangun pipeline pertumbuhan Anda.
+          </p>
+          <div className="flex flex-wrap items-center gap-4">
+            <button className="bg-[var(--sage-medium)]/40 text-[var(--text-primary)] px-6 py-3.5 rounded-full text-sm font-semibold hover:bg-[var(--sage-medium)]/70 transition-colors">
+              Mulai Gratis
+            </button>
+            <button className="bg-[var(--foreground)] text-[var(--background)] px-6 py-3.5 rounded-full text-sm font-semibold hover:bg-[var(--text-secondary)] transition-colors flex items-center gap-2 group">
+              Eksplorasi Layanan
+              <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+            </button>
+          </div>
 
-/* ─── Hero Section ─── */
-export function Hero() {
-  return (
-    <section className="relative h-screen w-full flex flex-col items-center justify-center overflow-hidden bg-[#E5EEE4]">
-      <VideoBackground />
-
-      {/* Content Layer */}
-      <div className="relative z-10 w-full max-w-9xl mx-auto px-6 md:px-[120px] flex flex-col items-center text-center mt-[-50px]">
-        {/* Badge */}
-        <div className="flex items-center gap-2 mb-9 rounded-full shadow-sm overflow-hidden">
-          <span className="flex items-center gap-1.5 bg-[#0e1311] text-white text-[13px] font-medium px-3.5 py-1.5 rounded-full">
-            <Star className="h-3.5 w-3.5 text-yellow-400 fill-yellow-400" />
-            New
-          </span>
-          <span
-            className="text-[14px] text-[#0e1311] bg-white px-4 py-1.5 rounded-full"
-            style={{ fontFamily: "var(--font-inter), sans-serif" }}
-          >
-            Discover what&apos;s possible
-          </span>
+          {/* Logos */}
+          <div className="mt-16 flex items-center gap-8 opacity-60 grayscale font-display">
+            <div className="flex items-center gap-2 font-semibold"><span className="text-xl">∞</span> OpenAI</div>
+            <div className="flex items-center gap-2 font-semibold">Anthropic</div>
+            <div className="flex items-center gap-2 font-semibold">HubSpot</div>
+            <div className="flex items-center gap-2 font-semibold">Salesforce</div>
+          </div>
         </div>
 
-        {/* Headline */}
-        <h1
-          className="text-[clamp(40px,7vw,80px)] font-bold text-[#0e1311] leading-none mb-8"
-          style={{
-            fontFamily: "'Fustat', sans-serif",
-            letterSpacing: "-4.8px",
-          }}
-        >
-          Generate Pages Quickly
-        </h1>
-
-        {/* Subtitle */}
-        <p
-          className="text-[20px] font-medium text-white mb-11 max-w-[542px]"
-          style={{
-            fontFamily: "'Fustat', sans-serif",
-            letterSpacing: "-0.4px",
-          }}
-        >
-          Describe your product and get a high-converting sales page right away.
-          Work smarter and achieve goals effortlessly.
-        </p>
-
+        {/* Right Bento Grid */}
+        <div className="grid grid-cols-2 gap-4">
+          {/* Top Left */}
+          <div className="bg-white rounded-xl p-6 shadow-[0_8px_30px_rgb(0,0,0,0.04)] hidden md:block overflow-hidden relative aspect-[800/591]">
+            <img src="https://motionsites.ai/assets/hero-rivr-preview-DcS3pjx4.gif" alt="Pipeline Status" className="absolute inset-0 w-full h-full object-cover" />
+            <h3 className="text-sm font-bold text-[var(--text-secondary)] mb-4 font-display relative z-10">Pipeline Status</h3>
+          </div>
+          {/* Top Right (Dark) */}
+          <div className="bg-[var(--foreground)] text-[var(--background)] rounded-xl p-8 shadow-xl flex flex-col justify-end row-span-2 bg-grid-pattern relative overflow-hidden">
+            <img src="https://motionsites.ai/assets/hero-liquid-glass-agency-preview-Cr5Q9-lc.gif" alt="Automated Outreach" className="absolute inset-0 w-full h-full object-cover object-top" />
+          
+        
+          </div>
+          {/* Bottom Left (Blue) */}
+          <div className="bg-[var(--sage-accent)] text-[var(--foreground)] rounded-xl p-6 shadow-xl flex flex-col justify-end overflow-hidden relative aspect-[800/591]">
+            <img src="https://motionsites.ai/assets/hero-shamoni-preview-DfbPWZl9.gif" alt="Speak their language" className="absolute inset-0 w-full h-full object-cover opacity-40" />
+            <div className="absolute -right-4 -top-4 w-32 h-32 bg-[var(--background)]/20 rounded-full blur-2xl"></div>
+            <h3 className="font-display text-3xl font-medium leading-tight relative z-10">Speak their<br />language</h3>
+            <p className="text-[var(--foreground)]/70 mt-2 text-sm relative z-10 font-medium">Hyper-personalized messaging.</p>
+          </div>
+        </div>
       </div>
-    </section>
+    </header>
   );
-}
+};

@@ -19,6 +19,8 @@ export async function POST(req: Request) {
       price,
       referenceImage,
       aiProvider,
+      templateId,
+      customTheme,
     } = data;
 
     if (!productName || !description) {
@@ -38,7 +40,7 @@ export async function POST(req: Request) {
       referenceImage,
     });
 
-    const systemPrompt = buildSystemPrompt();
+    const systemPrompt = buildSystemPrompt(templateId === 'custom' ? 'custom' : 'standard', customTheme);
 
     const modelToUse = aiProvider === 'gemini'
       ? google('gemini-2.0-flash-lite-preview-02-05')

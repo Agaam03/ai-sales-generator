@@ -15,7 +15,26 @@ export function parseGeneratedOutput(text: string): ParsedOutput {
   }
 
   try {
-    const parsed = JSON.parse(cleanText);
+    let jsonTextToParse = cleanText;
+    
+    const escapeStringForJSON = (str: string) => {
+      return str
+        .replace(/\\/g, '\\\\')
+        .replace(/"/g, '\\"')
+        .replace(/\n/g, '\\n')
+        .replace(/\r/g, '\\r')
+        .replace(/\t/g, '\\t');
+    };
+
+    const heroMatch = cleanText.match(/"heroCode"\s*:\s*"([\s\S]*?)"\s*(?:,|\s*})/);
+    const sectionMatch = cleanText.match(/"sectionCode"\s*:\s*"([\s\S]*?)"\s*(?:,|\s*})/);
+    const footerMatch = cleanText.match(/"footerCode"\s*:\s*"([\s\S]*?)"\s*(?:,|\s*})/);
+
+    if (heroMatch) jsonTextToParse = jsonTextToParse.replace(heroMatch[1], escapeStringForJSON(heroMatch[1]));
+    if (sectionMatch) jsonTextToParse = jsonTextToParse.replace(sectionMatch[1], escapeStringForJSON(sectionMatch[1]));
+    if (footerMatch) jsonTextToParse = jsonTextToParse.replace(footerMatch[1], escapeStringForJSON(footerMatch[1]));
+
+    const parsed = JSON.parse(jsonTextToParse);
     return { json: parsed };
   } catch (e) {
     // Fallback for partial streaming JSON — try to find valid JSON

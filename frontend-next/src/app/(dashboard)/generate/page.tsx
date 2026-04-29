@@ -27,12 +27,14 @@ export default function GeneratePage() {
   const [isUploading, setIsUploading] = useState(false);
   const [aiProvider, setAiProvider] = useState<'groq' | 'openrouter' | 'gemini'>('groq');
   const [selectedTemplate, setSelectedTemplate] = useState<Template | null>(null);
+  const [customTheme, setCustomTheme] = useState<'sage-green' | 'sunset-orange' | 'ocean-blue' | 'midnight-purple' | 'dark-minimal' | 'random'>('sage-green');
   const [referenceFile, setReferenceFile] = useState<File | null>(null);
   const [referencePreview, setReferencePreview] = useState<string | null>(null);
   const [referenceUrl, setReferenceUrl] = useState<string | null>(null);
   const [showTemplates, setShowTemplates] = useState(true);
   const [formSnapshot, setFormSnapshot] = useState<any>(null);
   const [showRaw, setShowRaw] = useState(false);
+  const [showFullScreen, setShowFullScreen] = useState(false);
 
   const { completion, isLoading, complete, error } = useCompletion({
     api: '/api/generate',
@@ -47,9 +49,13 @@ export default function GeneratePage() {
 
   const parsed = useMemo(() => {
     if (!completion) return null;
-    if (isLoading) return null;
-    return parseGeneratedOutput(completion);
-  }, [completion, isLoading]);
+    // Parse the partial JSON stream in real-time instead of blocking until finished.
+    const result = parseGeneratedOutput(completion);
+    if (result.json && referenceUrl) {
+      (result.json as any).heroImage = referenceUrl;
+    }
+    return result;
+  }, [completion, isLoading, referenceUrl]);
 
   const handleFileSelect = async (file: File) => {
     setReferenceFile(file);
@@ -144,6 +150,11 @@ export default function GeneratePage() {
 
     if (referenceUrl) body.referenceImage = referenceUrl;
     body.aiProvider = aiProvider;
+    body.templateId = selectedTemplate?.id;
+    
+    if (selectedTemplate?.id === 'custom') {
+      body.customTheme = customTheme;
+    }
 
     setFormSnapshot(body);
     complete('', { body });
@@ -156,7 +167,19 @@ export default function GeneratePage() {
     try {
       // Load the template component code to save alongside the data
       let componentOverrides: { hero?: string; section?: string; footer?: string } | undefined;
-      if (selectedTemplate?.componentId) {
+      
+      const parsed = parseGeneratedOutput(completion);
+      const aiGeneratedJson = parsed.json as any;
+
+      if (selectedTemplate?.id === 'custom' && aiGeneratedJson) {
+        // If custom, use the AI generated code
+        componentOverrides = {
+          hero: aiGeneratedJson.heroCode,
+          section: aiGeneratedJson.sectionCode,
+          footer: aiGeneratedJson.footerCode,
+        };
+      } else if (selectedTemplate?.componentId) {
+        // If standard template, load default code
         const code = await loadTemplateComponents(selectedTemplate.componentId);
         if (code) {
           componentOverrides = code;
@@ -325,6 +348,31 @@ export default function GeneratePage() {
             </select>
           </div>
 
+          {selectedTemplate?.id === 'custom' && (
+            <div className="w-full animate-fade-in">
+              <label
+                htmlFor="customTheme"
+                className="block text-sm font-medium text-[#0e1311]/70 mb-1"
+              >
+                Design Theme Palette (Custom AI)
+              </label>
+              <select
+                id="customTheme"
+                value={customTheme}
+                onChange={(e) => setCustomTheme(e.target.value as any)}
+                disabled={isLoading}
+                className="flex h-10 w-full rounded-md border border-[#C0E1D2] bg-white px-3 py-2 text-sm text-[#0e1311] focus:outline-none focus:ring-2 focus:ring-[#7DA78C] focus:border-[#7DA78C] disabled:opacity-50 font-medium"
+              >
+                <option value="sage-green">🌿 White & Sage Green</option>
+                <option value="sunset-orange">🌅 Dark & Sunset Orange</option>
+                <option value="ocean-blue">🌊 Ocean Blue & Teal</option>
+                <option value="midnight-purple">🔮 Midnight Purple & Neon Pink</option>
+                <option value="dark-minimal">🖤 Minimalist Monochrome Dark</option>
+                <option value="random">🎲 Surprise Me (Random Colors)</option>
+              </select>
+            </div>
+          )}
+
           {/* File Upload */}
           <FileUpload
             onFileSelect={handleFileSelect}
@@ -373,6 +421,9 @@ export default function GeneratePage() {
             </h2>
             {!isLoading && completion && (
               <div className="flex items-center gap-2">
+                <Button variant="outline" size="sm" onClick={() => setShowFullScreen(true)} className="bg-white text-[#505050]">
+                  🌐 Live Preview
+                </Button>
                 <Button variant="outline" size="sm" onClick={() => setShowRaw(!showRaw)} className="bg-white text-[#505050]">
                   {showRaw ? 'Hide Code' : 'View Raw Code'}
                 </Button>
@@ -399,6 +450,11 @@ export default function GeneratePage() {
                     parsed={parsed || undefined}
                     isGenerating={isLoading}
                     templateId={selectedTemplate?.componentId}
+                    overrides={selectedTemplate?.id === 'custom' && parsed?.json ? {
+                      hero: (parsed.json as any).heroCode,
+                      section: (parsed.json as any).sectionCode,
+                      footer: (parsed.json as any).footerCode,
+                    } : undefined}
                   />
                 </div>
               )
@@ -408,6 +464,32 @@ export default function GeneratePage() {
                 Initializing AI generation...
               </div>
             )}
+          </div>
+        </div>
+      )}
+
+      {/* Full Screen Live Preview Modal */}
+      {showFullScreen && (
+        <div className="fixed inset-0 z-[9999] bg-black flex flex-col">
+          <div className="bg-[#0e1311] px-6 py-3 flex items-center justify-between border-b border-white/10">
+            <div className="text-white font-medium text-sm flex items-center gap-2">
+              <Sparkles className="w-4 h-4 text-[#7DA78C]" /> Live Preview Mode
+            </div>
+            <Button size="sm" variant="outline" onClick={() => setShowFullScreen(false)} className="text-white hover:bg-white/10 border-white/20">
+              ✕ Close Preview
+            </Button>
+          </div>
+          <div className="flex-1 w-full overflow-y-auto">
+            <SalesPagePreview
+              parsed={parsed || undefined}
+              isGenerating={isLoading}
+              templateId={selectedTemplate?.componentId}
+              overrides={selectedTemplate?.id === 'custom' && parsed?.json ? {
+                hero: (parsed.json as any).heroCode,
+                section: (parsed.json as any).sectionCode,
+                footer: (parsed.json as any).footerCode,
+              } : undefined}
+            />
           </div>
         </div>
       )}

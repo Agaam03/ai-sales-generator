@@ -25,7 +25,11 @@ export default function Hero({ data }: HeroProps) {
       )}
 
       <section className="relative h-screen w-full overflow-hidden">
-        <video autoPlay loop muted playsInline className="absolute inset-0 w-full h-full object-cover z-0" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260403_050628_c4e32401-fab4-4a27-b7a8-6e9291cd5959.mp4" />
+        {data.heroImage ? (
+          <img className="absolute inset-0 w-full h-full object-cover z-0 animate-fade-in" src={data.heroImage} alt="Hero Background" />
+        ) : (
+          <video autoPlay loop muted playsInline className="absolute inset-0 w-full h-full object-cover z-0" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260403_050628_c4e32401-fab4-4a27-b7a8-6e9291cd5959.mp4" />
+        )}
         <nav className="absolute top-0 left-0 w-full z-50 px-6 md:px-12 lg:px-16 pt-6">
           <div className="liquid-glass rounded-xl px-4 py-2 flex items-center justify-between">
             <div className="text-2xl font-semibold tracking-tight">{data.brandName?.toUpperCase()}</div>

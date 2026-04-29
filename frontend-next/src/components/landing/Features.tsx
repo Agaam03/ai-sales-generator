@@ -1,113 +1,80 @@
-import { BarChart3, Zap, Shield, TrendingUp } from "lucide-react";
+import React from 'react';
+import { CheckCircle2, ChevronRight } from 'lucide-react';
 
-export function Features() {
+export const Features = () => {
   return (
-    <section id="features" className="py-28 bg-white relative overflow-hidden">
-      <div className="max-w-9xl mx-auto px-6 md:px-[120px]">
-        {/* Section Header */}
-        <div className="text-center mb-20 flex flex-col items-center">
-          <span className="text-[13px] font-semibold text-[#7DA78C] uppercase tracking-[2px] mb-4">
-            Core Features
-          </span>
-          <h2 className="text-[clamp(32px,5vw,56px)] font-bold text-[#0e1311] tracking-tight leading-tight max-w-4xl">
-            Guarantee High Conversions
-          </h2>
-          <p className="text-[17px] text-[#505050] mt-5 max-w-xl leading-relaxed">
-            Every element on your generated page is strategically placed using proven psychological frameworks.
-          </p>
-        </div>
-
-        {/* Central Layout */}
-        <div className="grid md:grid-cols-[1fr_auto_1fr] items-center gap-10 md:gap-20">
-          {/* Left Text */}
-          <div className="text-center md:text-right flex flex-col gap-3 max-w-xs mx-auto md:ml-auto">
-            <h3 className="text-[#0e1311] font-semibold text-lg">
-              Data-Driven Copywriting
-            </h3>
-            <p className="text-[#505050] text-sm leading-relaxed">
-              Every sentence is meticulously crafted by AI trained on millions
-              of successful sales pages to maximize emotional resonance.
-            </p>
-          </div>
-
-          {/* Center Image */}
-          <div className="relative w-full max-w-[320px] aspect-4/5 rounded-[2.5rem] overflow-hidden mx-auto shadow-xl group border border-[#C0E1D2]">
-            <img
-              src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=800"
-              alt="Data Analysis"
-              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-            />
-            <div className="absolute inset-0 bg-linear-to-t from-[#0e1311]/40 to-transparent flex flex-col items-center justify-end p-8">
-              <button className="bg-white/90 backdrop-blur-md text-[#0e1311] text-sm font-semibold px-6 py-2.5 rounded-full hover:bg-[#7DA78C] hover:text-white transition-all">
-                See How It Works
-              </button>
+    <section className="py-24 bg-[var(--background)] relative">
+      <div className="absolute inset-0 bg-white/40"></div>
+      <div className="max-w-[1440px] mx-auto px-6 relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          {/* Card 1 */}
+          <div className="group cursor-pointer">
+            <div className="bg-[var(--sage-light)]/40 rounded-xl overflow-hidden mb-4 border border-[var(--sage-medium)]/30 aspect-[4/3] relative">
+               <div className="absolute top-4 right-4 bg-white shadow-sm p-1.5 rounded-full z-10">
+                  <CheckCircle2 className="w-4 h-4 text-black" fill="black" stroke="white" />
+               </div>
+               {/* Abstract UI Representation */}
+               <div className="absolute inset-0 p-8 flex flex-col">
+                  <div className="flex gap-4 mb-6">
+                     <div className="w-1/3 h-12 bg-white rounded shadow-sm"></div>
+                     <div className="w-1/3 h-12 bg-white rounded shadow-sm"></div>
+                     <div className="w-1/3 h-12 bg-white rounded shadow-sm"></div>
+                  </div>
+                  <div className="flex-1 bg-white rounded shadow-sm w-full"></div>
+               </div>
             </div>
-          </div>
-
-          {/* Right Stats */}
-          <div className="flex flex-col gap-10 text-center md:text-left max-w-xs mx-auto md:mr-auto">
-            <div>
-              <h4 className="text-4xl font-bold text-[#0e1311] tracking-tighter">
-                195K
-              </h4>
-              <p className="text-[#505050] text-sm mt-1">Pages Generated</p>
-            </div>
-            <div>
-              <h4 className="text-4xl font-bold text-[#0e1311] tracking-tighter">
-                1.7B
-              </h4>
-              <p className="text-[#505050] text-sm mt-1">Visitors Reached</p>
-            </div>
-            <div>
-              <h4 className="text-4xl font-bold text-[#0e1311] tracking-tighter">
-                11M
-              </h4>
-              <p className="text-[#505050] text-sm mt-1">Leads Captured</p>
-            </div>
-          </div>
-        </div>
-
-        {/* Feature Cards Row */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-24">
-          {[
-            {
-              icon: BarChart3,
-              title: "Smart Analytics",
-              desc: "Track every conversion metric with real-time dashboards and AI insights.",
-            },
-            {
-              icon: Zap,
-              title: "Instant Generation",
-              desc: "Get a complete landing page in under 30 seconds with one click.",
-            },
-            {
-              icon: Shield,
-              title: "Conversion Optimized",
-              desc: "Every element is placed using proven psychological triggers.",
-            },
-            {
-              icon: TrendingUp,
-              title: "A/B Ready",
-              desc: "Export multiple variants and test which copy performs best.",
-            },
-          ].map((f, i) => (
-            <div
-              key={i}
-              className="bg-[#E5EEE4] border border-[#C0E1D2] rounded-2xl p-7 hover:border-[#7DA78C] hover:shadow-lg transition-all group"
-            >
-              <div className="w-11 h-11 bg-[#C0E1D2] rounded-xl flex items-center justify-center mb-5 group-hover:bg-[#7DA78C] transition-colors">
-                <f.icon className="w-5 h-5 text-[#0e1311] group-hover:text-white transition-colors" />
+            <div className="flex items-center justify-between">
+              <div>
+                <h3 className="font-semibold text-[var(--text-primary)]">Dashboard Analitik</h3>
+                <p className="text-sm text-[var(--text-secondary)] mt-1">Real-time tracking • AI Insights</p>
               </div>
-              <h3 className="text-[#0e1311] font-semibold text-[15px] mb-2">
-                {f.title}
-              </h3>
-              <p className="text-[#505050] text-[13px] leading-relaxed">
-                {f.desc}
-              </p>
+              <span className="text-xs font-medium bg-[var(--sage-medium)]/30 text-[var(--foreground)] px-2 py-1 rounded">Live</span>
             </div>
-          ))}
+          </div>
+
+          {/* Card 2 */}
+          <div className="group cursor-pointer">
+            <div className="bg-[var(--sage-light)]/40 rounded-xl overflow-hidden mb-4 border border-[var(--sage-medium)]/30 aspect-[4/3] relative">
+               <div className="absolute top-4 right-4 bg-white shadow-sm p-1.5 rounded-full z-10 transition-transform group-hover:scale-110">
+                  <CheckCircle2 className="w-4 h-4 text-black" fill="black" stroke="white" />
+               </div>
+               {/* Abstract UI Representation */}
+               <div className="absolute inset-0 p-4">
+                  <div className="w-full flex justify-center mb-4"><div className="w-32 h-4 bg-[var(--sage-medium)]/60 rounded"></div></div>
+                  <div className="grid grid-cols-3 gap-2">
+                      <div className="bg-[var(--sage-medium)]/60 rounded-lg h-32"></div>
+                      <div className="bg-[var(--sage-accent)]/40 rounded-lg h-32"></div>
+                      <div className="bg-[var(--foreground)] rounded-lg h-32 flex items-end p-2"><div className="w-full h-2 bg-white/20 rounded"></div></div>
+                  </div>
+               </div>
+            </div>
+            <div>
+              <h3 className="font-semibold text-[var(--text-primary)]">List Prospek Pintar</h3>
+              <p className="text-sm text-[var(--text-secondary)] mt-1">Scoring • Segmentasi Otomatis</p>
+            </div>
+          </div>
+
+          {/* Info Block */}
+          <div className="bg-[var(--sage-light)]/50 rounded-xl p-8 lg:p-10 flex flex-col justify-center h-full border border-[var(--sage-medium)]/30">
+            <div className="flex items-center gap-2 text-xs font-semibold tracking-wider text-[var(--text-secondary)] uppercase mb-4">
+              <div className="w-3 h-3 border-2 border-[var(--sage-accent)] rounded-sm"></div>
+              Sistem AI Terpusat
+            </div>
+            <h3 className="text-2xl font-semibold mb-3 leading-snug text-[var(--text-primary)]">
+              Mesin sales yang dapat diskalakan untuk revenue Anda berikutnya.
+            </h3>
+            <p className="text-[var(--text-secondary)] text-sm mb-6 leading-relaxed">
+              Jangan hanya menebak secara manual. Bangun pipeline yang dapat diprediksi dengan pendekatan prospek berbasis data.
+            </p>
+            <button className="flex items-center gap-2 text-sm font-bold mt-auto group w-max text-[var(--text-primary)]">
+              Lihat Studi Kasus
+              <div className="bg-[var(--sage-accent)] text-[var(--foreground)] rounded-full p-1 group-hover:translate-x-1 transition-transform">
+                  <ChevronRight className="w-3 h-3" />
+              </div>
+            </button>
+          </div>
         </div>
       </div>
     </section>
   );
-}
+};

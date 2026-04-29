@@ -13,7 +13,11 @@ export default function Hero({ data }: HeroProps) {
 
   return (
     <div className="min-h-[768px] h-screen w-full relative flex flex-col">
-      <video src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260328_115001_bcdaa3b4-03de-47e7-ad63-ae3e392c32d4.mp4" className="absolute inset-0 w-full h-full object-cover translate-y-[17%] opacity-60 pointer-events-none" muted playsInline autoPlay loop />
+      {data.heroImage ? (
+        <img className="absolute inset-0 w-full h-full object-cover z-0 animate-fade-in opacity-60" src={data.heroImage} alt="Hero Background" />
+      ) : (
+        <video src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260328_115001_bcdaa3b4-03de-47e7-ad63-ae3e392c32d4.mp4" className="absolute inset-0 w-full h-full object-cover translate-y-[17%] opacity-60 pointer-events-none" muted playsInline autoPlay loop />
+      )}
 
       <nav className="relative z-20 px-4 py-4 md:px-6 md:py-6 w-full">
         <div className="no-glass-on-mobile liquid-glass rounded-full px-2 py-2 md:px-6 md:py-3 flex items-center justify-between max-w-5xl mx-auto">

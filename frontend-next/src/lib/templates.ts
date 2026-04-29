@@ -64,4 +64,12 @@ export const TEMPLATES: Template[] = [
     gif: "https://motionsites.ai/assets/hero-vex-ventures-preview-BczMFIiw.gif",
     componentId: "vex-ventures",
   },
+  {
+    id: "custom",
+    name: "Custom AI (Full Design)",
+    description: "No template. AI will generate a unique layout and components from scratch.",
+    icon: "🎨",
+    color: "bg-purple-50 border-purple-200 text-purple-600",
+    componentId: "custom",
+  },
 ];

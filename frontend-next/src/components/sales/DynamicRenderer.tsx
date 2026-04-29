@@ -15,10 +15,18 @@ export default function DynamicRenderer({ code, data }: DynamicRendererProps) {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    if (!code || code.length < 50 || !code.includes('export default')) {
+      return;
+    }
     try {
       // 1. Clean the code - remove imports since we'll provide them in the scope
       // We also need to remove 'use client' and other non-executable parts if sucrase doesn't handle them
-      let cleanCode = code
+      let cleanCode = code.trim();
+      if (cleanCode.startsWith('```')) {
+        cleanCode = cleanCode.replace(/^```(?:tsx|jsx|typescript)?\s*\n?/, '').replace(/\n?\s*```$/, '');
+      }
+
+      cleanCode = cleanCode
         .replace(/import\s+[\s\S]*?from\s+['"].*?['"];?/g, '')
         .replace(/'use client';/g, '')
         .replace(/"use client";/g, '');
@@ -39,17 +47,25 @@ export default function DynamicRenderer({ code, data }: DynamicRendererProps) {
       
       // Dummy require to handle any leftover imports that sucrase might transform
       const require = (moduleName: string) => {
-        if (moduleName.includes('lucide-react')) return LucideIcons;
+        if (moduleName.includes('lucide-react')) {
+          return new Proxy(LucideIcons, {
+            get(target: any, prop: string) {
+              if (prop in target) return target[prop];
+              if (prop === 'Checkmark') return target.Check || target.CheckCircle;
+              return target.Check || target.HelpCircle || (() => null);
+            }
+          });
+        }
         if (moduleName.includes('react')) return React;
         return {};
       };
 
-      const runCode = new Function('React', 'LucideIcons', 'exports', 'require', 'data', ...Object.keys(LucideIcons), `
+      const runCode = new Function('React', 'LucideIcons', 'exports', 'require', 'data', `
         ${compiled}
         return exports.default || exports.Hero || exports.Section || exports.Footer;
       `);
 
-      const RenderedComponent = runCode(React, LucideIcons, exports, require, data, ...Object.values(LucideIcons));
+      const RenderedComponent = runCode(React, LucideIcons, exports, require, data);
       
       if (typeof RenderedComponent !== 'function') {
         throw new Error('Default export not found or is not a function');

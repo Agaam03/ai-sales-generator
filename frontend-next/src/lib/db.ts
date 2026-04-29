@@ -64,6 +64,14 @@ export const getSalesPage = async (
   return { id: snapshot.id, ...data } as SalesPage;
 };
 
+export const getPublicSalesPage = async (pageId: string): Promise<SalesPage | null> => {
+  const pageRef = doc(firestore, SALES_PAGES_PATH, pageId);
+  const snapshot = await getDoc(pageRef);
+
+  if (!snapshot.exists()) return null;
+  return { id: snapshot.id, ...snapshot.data() } as SalesPage;
+};
+
 export const deleteSalesPage = async (
   userId: string,
   pageId: string

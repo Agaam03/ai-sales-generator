@@ -8,9 +8,9 @@ import Footer from './edit-section/Footer';
 
 interface Props { data: StructuredSalesData; }
 
-export default function LiquidGlassTemplate({ data }: Props) {
+export default function LiquidGlassAgencyTemplate({ data }: Props) {
   return (
-    <div className="bg-black min-h-screen text-white" style={{ fontFamily: "'Barlow', sans-serif" }}>
+    <div className="relative min-h-screen w-full bg-black text-white font-sans flex flex-col">
       <Hero data={data} />
       <Section data={data} />
       <Footer data={data} />

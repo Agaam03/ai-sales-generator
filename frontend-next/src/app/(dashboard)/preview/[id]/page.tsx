@@ -67,7 +67,11 @@ export default function PreviewPage() {
 
   const parsed = useMemo(() => {
     if (!page?.generatedOutput) return null;
-    return parseGeneratedOutput(page.generatedOutput);
+    const result = parseGeneratedOutput(page.generatedOutput);
+    if (result.json && page.referenceImage) {
+      (result.json as any).heroImage = page.referenceImage;
+    }
+    return result;
   }, [page]);
 
   const resolvedTemplateId = useMemo(() => {
@@ -189,10 +193,13 @@ export default function PreviewPage() {
         </div>
 
         <div className="flex items-center gap-3">
+          <Button variant="outline" size="sm" onClick={() => window.open(`/live/${page.id}`, '_blank')}>
+            🌐 View Live Page
+          </Button>
           <Button variant="outline" size="sm" onClick={() => setShowRaw(!showRaw)}>
             {showRaw ? 'Hide Code' : 'View Raw Code'}
           </Button>
-          <Button variant="outline" size="sm" onClick={() => exportToNextjs(parsed, page.productName)}>
+          <Button variant="outline" size="sm" onClick={() => exportToNextjs(parsed, page.productName, resolvedTemplateId, page.componentOverrides)}>
             <Download className="mr-2 h-4 w-4" /> Export Next.js
           </Button>
           <Button size="sm" onClick={() => router.push('/generate')}>

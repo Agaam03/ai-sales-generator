@@ -1,23 +1,19 @@
-import { FloatingNav } from "@/components/landing/FloatingNav";
-import { Hero } from "@/components/landing/Hero";
-import { Features } from "@/components/landing/Features";
-import { Templates } from "@/components/landing/Templates";
-import { Testimonials } from "@/components/landing/Testimonials";
-import { HowItWorks } from "@/components/landing/HowItWorks";
-import { FinalCTA } from "@/components/landing/FinalCTA";
-import { LandingFooter } from "@/components/landing/LandingFooter";
+import { Navbar } from '@/components/landing/Navbar';
+import { Hero } from '@/components/landing/Hero';
+import { Features } from '@/components/landing/Features';
+import { Services } from '@/components/landing/Services';
+import { FAQ } from '@/components/landing/FAQ';
+import { Footer } from '@/components/landing/Footer';
 
 export default function LandingPage() {
   return (
-    <div className="flex flex-col min-h-screen bg-[#E5EEE4] text-[#0e1311] overflow-x-hidden selection:bg-[#7DA78C]/30">
-      <FloatingNav />
+    <div className="min-h-screen font-sans selection:bg-[var(--sage-accent)] selection:text-white">
+      <Navbar />
       <Hero />
       <Features />
-      <Templates />
-      <Testimonials />
-      <HowItWorks />
-      <FinalCTA />
-      <LandingFooter />
+      <Services />
+      <FAQ />
+      <Footer />
     </div>
   );
 }

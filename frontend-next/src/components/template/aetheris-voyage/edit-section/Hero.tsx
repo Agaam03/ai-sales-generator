@@ -26,7 +26,11 @@ export default function Hero({ data }: HeroProps) {
 
       {/* Hero */}
       <section className="relative w-full h-dvh min-h-[700px] overflow-hidden flex flex-col items-center bg-black">
-        <video autoPlay loop muted playsInline className="absolute left-1/2 top-0 -translate-x-1/2 object-cover object-top z-0" style={{ width: '120%', height: '120%' }} src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260418_080021_d598092b-c4c2-4e53-8e46-94cf9064cd50.mp4" />
+        {data.heroImage ? (
+          <img className="absolute inset-0 w-full h-full object-cover z-0 animate-fade-in" src={data.heroImage} alt="Hero Background" />
+        ) : (
+          <video autoPlay loop muted playsInline className="absolute left-1/2 top-0 -translate-x-1/2 object-cover object-top z-0" style={{ width: '120%', height: '120%' }} src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260418_080021_d598092b-c4c2-4e53-8e46-94cf9064cd50.mp4" />
+        )}
         <div className="relative z-10 w-full flex-1 flex flex-col items-center justify-center pt-24 pb-32 px-4 text-center">
           <div className="liquid-glass rounded-full flex items-center p-1 pr-4 mb-6 gap-2">
             <span className="bg-white text-black px-3 py-1 text-xs font-semibold rounded-full">New</span>

@@ -84,14 +84,8 @@ IMPORTANT RULES:
         cleanCode = "'use client';\n\n" + cleanCode;
       }
 
-      // In dev mode, also write to disk for HMR
-      if (process.env.NODE_ENV === 'development') {
-        try {
-          fs.writeFileSync(filePath, cleanCode, 'utf-8');
-        } catch (writeErr) {
-          console.warn('Could not write to file (expected in production):', writeErr);
-        }
-      }
+      // Edits are strictly stored as database componentOverrides per landing page instance. 
+      // Do NOT overwrite base template files on disk!
 
       return NextResponse.json({
         updatedCode: cleanCode,

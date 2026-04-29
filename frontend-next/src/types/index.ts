@@ -52,4 +52,5 @@ export interface StructuredSalesData {
   };
   cta: string;
   navLinks: string[];
+  heroImage?: string;
 }
