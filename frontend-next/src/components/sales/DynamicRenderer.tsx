@@ -4,6 +4,9 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { transform } from 'sucrase';
 import * as LucideIcons from 'lucide-react';
 import type { StructuredSalesData } from '@/types';
+import { WordsPullUp, WordsPullUpMultiStyle, AnimatedParagraph, FeatureCard } from '@/components/template/prisma-creative-studio/lib/animations';
+import { motion, AnimatePresence, useInView, useScroll, useTransform } from 'motion/react';
+
 
 interface DynamicRendererProps {
   code: string;
@@ -72,6 +75,9 @@ export default function DynamicRenderer({ code, data, isGenerating }: DynamicRen
           });
         }
         if (moduleName.includes('react')) return React;
+        if (moduleName.includes('motion') || moduleName.includes('framer-motion')) {
+          return { motion, AnimatePresence, useInView, useScroll, useTransform };
+        }
         return {};
       };
 
@@ -82,14 +88,14 @@ export default function DynamicRenderer({ code, data, isGenerating }: DynamicRen
       const reactHooks = ['useState', 'useEffect', 'useMemo', 'useCallback', 'useRef', 'useContext'];
       const hookMappings = reactHooks.map(hook => `const ${hook} = React.${hook};`).join('\n');
 
-      const runCode = new Function('React', 'LucideIcons', 'exports', 'require', 'data', `
+      const runCode = new Function('React', 'LucideIcons', 'exports', 'require', 'data', 'WordsPullUp', 'WordsPullUpMultiStyle', 'AnimatedParagraph', 'FeatureCard', 'motion', 'AnimatePresence', 'useInView', 'useScroll', 'useTransform', `
         ${iconMappings}
         ${hookMappings}
         ${compiled}
         return exports.default || exports.Hero || exports.Section || exports.Footer;
       `);
 
-      const RenderedComponent = runCode(React, LucideIcons, exports, require, data);
+      const RenderedComponent = runCode(React, LucideIcons, exports, require, data, WordsPullUp, WordsPullUpMultiStyle, AnimatedParagraph, FeatureCard, motion, AnimatePresence, useInView, useScroll, useTransform);
 
       if (typeof RenderedComponent !== 'function') {
         throw new Error('Default export not found or is not a function');

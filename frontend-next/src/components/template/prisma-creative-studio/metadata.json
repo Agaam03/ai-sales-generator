@@ -1,6 +1,6 @@
 {
   "name": "Prisma Creative Studio",
-  "description": "",
+  "description": "A dark, premium cinematic design for visionary artists.",
   "requestFramePermissions": [],
-  "majorCapabilities": []
+  "majorCapabilities": ["Cinematic animations", "Feature video nodes"]
 }
