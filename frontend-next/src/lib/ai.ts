@@ -35,7 +35,8 @@ You MUST output a valid JSON object containing EXACTLY these fields:
     "features": ["Included feature 1", "Included feature 2", "Included feature 3", "Included feature 4"]
   },
   "cta": "Strong call-to-action button text (2-5 words)",
-  "navLinks": ["Home", "Features", "Pricing", "About", "Contact"]
+  "navLinks": ["Home", "Features", "Pricing", "About", "Contact"],
+  "usp": "A single, powerful sentence summarizing the core USP."
 }
 
 IMPORTANT RULES:
@@ -51,6 +52,7 @@ export const constructUserPrompt = (data: SalesPageInput): string => {
 Product Name: ${data.productName}
 Description: ${data.description}
 Features: ${data.features || "Determine the best features based on the description"}
+USP: ${data.usp || "Highlight the strongest competitive advantages"}
 Target Audience: ${data.audience}
 Tone: ${data.tone || "professional"}
 Price: ${data.price || "Not specified — suggest a competitive price"}`;

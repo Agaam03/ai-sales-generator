@@ -10,11 +10,11 @@ interface HeroProps {
 
 export default function Hero({ data }: HeroProps) {
   return (
-    <div className="bg-black text-white min-h-[1000px] relative overflow-visible font-sans flex flex-col">
+    <div className="bg-black text-white h-screen relative overflow-hidden font-sans flex flex-col">
       {/* Hero Background Video / Image */}
       {data.heroImage ? (
         <img 
-          className="absolute top-0 left-0 right-0 w-full aspect-video object-cover z-0 animate-fade-in pointer-events-none" 
+          className="absolute inset-0 w-full h-full object-cover z-0 animate-fade-in pointer-events-none" 
           src={data.heroImage} 
           alt="Hero Background" 
         />
@@ -24,49 +24,24 @@ export default function Hero({ data }: HeroProps) {
           loop 
           muted 
           playsInline 
-          className="absolute top-0 left-0 right-0 w-full aspect-video object-cover z-0 pointer-events-none" 
+          className="absolute inset-0 w-full h-full object-cover z-0 pointer-events-none" 
           src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260307_083826_e938b29f-a43a-41ec-a153-3d4730578ab8.mp4" 
         />
       )}
 
       {/* Dark overlay */}
-      <div className="absolute inset-0 bg-black/5 z-0 pointer-events-none" />
+      <div className="absolute inset-0 bg-black/10 z-0 pointer-events-none" />
       
       {/* Bottom gradient fade */}
       <div 
-        className="absolute bottom-0 left-0 right-0 h-[300px] pointer-events-none z-0" 
+        className="absolute bottom-0 left-0 right-0 h-[30%] pointer-events-none z-0" 
         style={{ background: 'linear-gradient(to bottom, transparent, black)' }} 
       />
 
-      {/* NAVBAR (fixed, floating) */}
-      <nav className="fixed top-4 left-0 right-0 z-50 px-8 lg:px-16 py-3">
-        <div className="flex justify-between items-center max-w-7xl mx-auto">
-          {/* Left Logo */}
-          <div className="text-2xl font-semibold tracking-tight font-heading italic">{data.brandName}</div>
-          
-          {/* Center Navigation Pill */}
-          <div className="hidden md:flex items-center rounded-full px-1.5 py-1 bg-transparent border border-white/10 backdrop-blur-md">
-            {(data.navLinks || []).map((link, i) => (
-              <a 
-                key={i} 
-                href="#" 
-                className="px-3 py-2 text-sm font-medium text-white/90 hover:text-white transition-colors"
-              >
-                {link}
-              </a>
-            ))}
-            <button className="bg-white text-black rounded-full px-4 py-1.5 text-sm font-medium flex items-center gap-1 ml-2 hover:bg-gray-200 transition-colors">
-              Get Started <ArrowUpRight className="w-4 h-4" />
-            </button>
-          </div>
-
-          {/* Right Placeholder to balance layout */}
-          <div className="w-12 h-12 md:hidden"></div>
-        </div>
-      </nav>
-
       {/* HERO CONTENT */}
-      <div className="relative z-10 max-w-4xl mx-auto flex-1 flex flex-col items-center text-center pt-[180px] px-6">
+
+      <div className="relative z-10 max-w-4xl mx-auto flex-1 flex flex-col items-center justify-center text-center px-6">
+
         {/* Badge Pill */}
         <div className="liquid-glass rounded-full px-1 py-1 flex items-center gap-2 pr-4 mb-8 animate-fade-in">
           <span className="bg-white text-black rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-widest">New</span>

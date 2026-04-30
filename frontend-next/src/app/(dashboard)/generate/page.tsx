@@ -85,45 +85,93 @@ export default function GeneratePage() {
     const mockDataSets = [
       {
         productName: "EcoTrack Analytics",
-        description: "A privacy-first analytics tool that helps ecommerce brands track user behavior without using cookies. It provides heatmaps, conversion funnels, and real-time active user tracking while remaining 100% GDPR compliant.",
-        audience: "Ecommerce store owners, Digital Marketers",
-        price: "$29/month",
-        tone: "professional"
+        description: "Alat analitik yang mengutamakan privasi, membantu brand e-commerce melacak perilaku pengguna tanpa cookie. Menyediakan heatmap, funnel konversi, dan pelacakan pengguna aktif real-time dengan kepatuhan GDPR 100%.",
+        features: "Cookie-less tracking, Heatmap Generator, Conversion Funnels",
+        usp: "Analitik 100% aman privasi tanpa melanggar aturan GDPR",
+        audience: "Pemilik toko e-commerce, Digital Marketer",
+        price: "$29/bulan",
+        tone: "professional",
+        customTheme: "ocean-blue"
       },
       {
         productName: "ZenSleep AI",
-        description: "An intelligent sleep assistant that uses biofeedback and ambient soundscapes to help high-stress professionals fall asleep in under 10 minutes. Includes morning readiness scores and personalized wind-down routines.",
-        audience: "Busy executives, Stressed remote workers",
-        price: "$9.99/month",
-        tone: "friendly"
+        description: "Asisten tidur cerdas yang menggunakan biofeedback dan soundscape ambien untuk membantu profesional dengan stres tinggi tertidur dalam kurang dari 10 menit. Termasuk skor kesiapan pagi dan rutinitas wind-down yang dipersonalisasi.",
+        features: "Biofeedback Analysis, Ambient Soundscapes, Morning Readiness Score",
+        usp: "Tidur nyenyak dalam 10 menit dengan teknologi beraliran saraf",
+        audience: "Eksekutif sibuk, Pekerja remote yang stres",
+        price: "$9.99/bulan",
+        tone: "friendly",
+        customTheme: "midnight-purple"
       },
       {
         productName: "CodeGuard Pro",
-        description: "Automated security auditing that integrates directly into your CI/CD pipeline. It detects vulnerabilities in real-time, suggests instant fixes, and ensures your production code meets enterprise-grade security standards.",
-        audience: "Software Engineers, DevOps Teams",
+        description: "Audit keamanan otomatis yang terintegrasi langsung ke dalam pipeline CI/CD Anda. Mendeteksi kerentanan secara real-time, menyarankan perbaikan instan, dan memastikan kode produksi Anda memenuhi standar keamanan kelas perusahaan.",
+        features: "CI/CD Integration, Real-time Vulnerability Detection, Instant Fix Suggestions",
+        usp: "Keamanan tingkat perusahaan yang otomatis melindungi setiap baris kode",
+        audience: "Software Engineer, Tim DevOps",
         price: "$49/developer",
-        tone: "professional"
+        tone: "professional",
+        customTheme: "dark-minimal"
       },
       {
         productName: "FitFuel Gourmet",
-        description: "Chef-prepared, nutritionist-approved meals delivered fresh to your door. Tailored specifically for your fitness goals, whether you're bulking, cutting, or just maintaining a healthy lifestyle without the prep time.",
-        audience: "Athletes, Fitness Enthusiasts, Busy Parents",
-        price: "$12/meal",
-        tone: "enthusiastic"
+        description: "Makanan yang disiapkan koki dan disetujui ahli gizi, dikirim segar ke pintu Anda. Disesuaikan khusus untuk tujuan kebugaran Anda, baik saat bulking, cutting, atau sekadar menjaga gaya hidup sehat tanpa waktu persiapan.",
+        features: "Chef-Prepared Meals, Goal-Based Nutrition, Fresh Daily Delivery",
+        usp: "Nutrisi koki gourmet yang disesuaikan 100% dengan target fitness Anda",
+        audience: "Atlet, Penggemar Kebugaran, Orang Tua Sibuk",
+        price: "$12/porsi",
+        tone: "enthusiastic",
+        customTheme: "sunset-orange"
       },
       {
         productName: "NomadVPN Ultra",
-        description: "The only VPN built for digital nomads. Features specialized 'Work-Safe' servers that bypass corporate firewalls and provide ultra-low latency for Zoom and Slack, even in the most remote locations.",
-        audience: "Digital Nomads, Remote Workers, Travelers",
-        price: "$5/month",
-        tone: "urgent"
+        description: "Satu-satunya VPN yang dibuat untuk pengembara digital. Menampilkan server 'Work-Safe' khusus yang melewati firewall perusahaan dan menyediakan latensi sangat rendah untuk Zoom dan Slack, bahkan di lokasi paling terpencil.",
+        features: "Work-Safe Servers, Ultra-low Latency, Zoom & Slack Optimization",
+        usp: "Satu-satunya VPN yang menjamin koneksi lancar di pelosok dunia",
+        audience: "Digital Nomad, Pekerja Remote, Traveler",
+        price: "$5/bulan",
+        tone: "urgent",
+        customTheme: "ocean-blue"
       },
       {
         productName: "Artify AI Studio",
-        description: "Transform your smartphone photos into museum-quality digital masterpieces. Using advanced neural style transfer, Artify applies the brushstrokes of history's greatest painters to your modern memories.",
-        audience: "Content Creators, Photography Hobbyists",
-        price: "$19 one-time",
-        tone: "storytelling"
+        description: "Ubah foto smartphone Anda menjadi mahakarya digital berkualitas museum.",
+        features: "Transfer Gaya Neural, Ekspor 4K, Filter Historis",
+        usp: "Pemrosesan Real-time tanpa Latensi",
+        audience: "Kreator Konten, Hobi Fotografi",
+        price: "$19 sekali bayar",
+        tone: "storytelling",
+        customTheme: "midnight-purple"
+      },
+      {
+        productName: "SaaSPro CRM",
+        description: "Sistem manajemen hubungan pelanggan terintegrasi untuk UMKM Indonesia. Membantu melacak penjualan, otomatisasi follow-up WhatsApp, dan laporan keuangan harian dalam satu dashboard.",
+        features: "WhatsApp Automation, Financial Reporting, Leads Tracking",
+        usp: "Dibuat khusus untuk ekosistem UMKM Indonesia",
+        audience: "Pemilik UMKM, Manajer Penjualan",
+        price: "Rp 150.000/bulan",
+        tone: "professional",
+        customTheme: "sage-green"
+      },
+      {
+        productName: "EduGenie AI",
+        description: "Platform pembelajaran adaptif yang menyesuaikan kurikulum berdasarkan kecepatan belajar siswa. Menggunakan AI untuk memberikan latihan soal yang dipersonalisasi dan penjelasan konsep yang sulit dipahami.",
+        features: "Adaptive Learning, AI Tutor 24/7, Progress Analytics",
+        usp: "Kurikulum yang menyesuaikan dengan kecepatan otak Anda",
+        audience: "Siswa SMA, Orang Tua, Pengajar",
+        price: "Gratis Selamanya (Premium Rp 50rb/bln)",
+        tone: "friendly",
+        customTheme: "sage-green"
+      },
+      {
+        productName: "HealthPulse Wearable",
+        description: "Gelang kesehatan yang memantau detak jantung, kadar oksigen, dan kualitas tidur secara real-time. Dilengkapi dengan peringatan dini jika terdeteksi anomali pada ritme jantung.",
+        features: "Heart Rate Monitor, SPO2 Tracker, Emergency Alerts",
+        usp: "Deteksi dini anomali jantung dengan akurasi medis",
+        audience: "Lansia, Atlet, Penggemar Kesehatan",
+        price: "Rp 1.299.000 (Sekali Bayar)",
+        tone: "urgent",
+        customTheme: "sunset-orange"
       }
     ];
 
@@ -131,9 +179,12 @@ export default function GeneratePage() {
 
     (form.elements.namedItem('productName') as HTMLInputElement).value = randomSet.productName;
     (form.elements.namedItem('description') as HTMLTextAreaElement).value = randomSet.description;
+    (form.elements.namedItem('features') as HTMLTextAreaElement).value = randomSet.features || '';
+    (form.elements.namedItem('usp') as HTMLTextAreaElement).value = randomSet.usp || '';
     (form.elements.namedItem('audience') as HTMLInputElement).value = randomSet.audience;
     (form.elements.namedItem('price') as HTMLInputElement).value = randomSet.price;
     (form.elements.namedItem('tone') as HTMLSelectElement).value = randomSet.tone;
+    if (randomSet.customTheme) setCustomTheme(randomSet.customTheme as any);
   };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -143,6 +194,8 @@ export default function GeneratePage() {
     const body: any = {
       productName: fd.get('productName'),
       description: fd.get('description'),
+      features: fd.get('features'),
+      usp: fd.get('usp'),
       audience: fd.get('audience'),
       tone: fd.get('tone'),
       price: fd.get('price'),
@@ -166,17 +219,18 @@ export default function GeneratePage() {
     setIsSaving(true);
     try {
       // Load the template component code to save alongside the data
-      let componentOverrides: { hero?: string; section?: string; footer?: string } | undefined;
+      let componentOverrides: { navbar?: string; hero?: string; section?: string; footer?: string } | undefined;
       
       const parsed = parseGeneratedOutput(completion);
       const aiGeneratedJson = parsed.json as any;
 
-      if (selectedTemplate?.id === 'custom' && aiGeneratedJson) {
-        // If custom, use the AI generated code
+      if (selectedTemplate?.id === 'custom' && parsed?.json) {
+        const json = parsed.json as any;
         componentOverrides = {
-          hero: aiGeneratedJson.heroCode,
-          section: aiGeneratedJson.sectionCode,
-          footer: aiGeneratedJson.footerCode,
+          navbar: json.navbarCode,
+          hero: json.heroCode,
+          section: json.sectionCode,
+          footer: json.footerCode,
         };
       } else if (selectedTemplate?.componentId) {
         // If standard template, load default code
@@ -205,31 +259,31 @@ export default function GeneratePage() {
   };
 
   return (
-    <div className="max-w-7xl mx-auto pb-16">
+    <div className="max-w-7xl mx-auto pb-16 px-0 sm:px-0">
       {/* Header */}
-      <div className="mb-8">
-        <h1 className="text-2xl font-bold text-[#0e1311] flex items-center gap-2">
-          <Sparkles className="h-6 w-6 text-[#7DA78C]" />
-          Generate New Sales Page
+      <div className="mb-6 px-2 sm:px-0">
+        <h1 className="text-xl md:text-2xl font-bold text-[#0e1311] flex items-center gap-2">
+          <Sparkles className="h-5 w-5 md:h-6 md:w-6 text-[#7DA78C]" />
+          Buat Halaman Penjualan Baru
         </h1>
-        <p className="mt-2 text-sm text-[#505050]">
-          Choose a template, describe your product, and let AI create a high-converting landing page.
+        <p className="mt-1 text-xs md:text-sm text-[#505050]">
+          Pilih template, deskripsikan produk Anda, dan biarkan AI membuat landing page dengan konversi tinggi.
         </p>
       </div>
 
       {/* Template Selection */}
-      <div className="bg-white shadow-sm rounded-xl border border-[#C0E1D2] mb-6 overflow-hidden">
+      <div className="bg-white shadow-sm rounded-xl border border-[#C0E1D2] mb-6 overflow-hidden mx-2 sm:mx-0">
         <button
           type="button"
           onClick={() => setShowTemplates(!showTemplates)}
-          className="w-full flex items-center justify-between px-6 py-4 hover:bg-[#E5EEE4] transition-colors"
+          className="w-full flex items-center justify-between px-3 sm:px-6 py-4 hover:bg-[#E5EEE4] transition-colors"
         >
-          <div className="flex items-center gap-3">
-            <span className="text-lg font-semibold text-[#0e1311]">
-              1. Choose a Template
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
+            <span className="text-base sm:text-lg font-semibold text-[#0e1311]">
+              1. Pilih Template
             </span>
             {selectedTemplate && (
-              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#7DA78C]/10 text-[#7DA78C] border border-[#7DA78C]/30">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] sm:text-xs font-medium bg-[#7DA78C]/10 text-[#7DA78C] border border-[#7DA78C]/30 w-fit">
                 {selectedTemplate.name}
               </span>
             )}
@@ -242,7 +296,8 @@ export default function GeneratePage() {
         </button>
 
         {showTemplates && (
-          <div className="px-6 pb-6 grid grid-cols-1 sm:grid-cols-3 gap-5">
+          <div className="px-2 sm:px-6 pb-6 grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5">
+
             {TEMPLATES.map((t) => (
               <TemplateCard
                 key={t.id}
@@ -261,39 +316,57 @@ export default function GeneratePage() {
       </div>
 
       {/* Form */}
-      <div className="bg-white shadow-sm rounded-xl border border-[#C0E1D2] mb-6">
-        <div className="px-6 py-4 border-b border-[#C0E1D2]/50 flex justify-between items-center">
-          <h2 className="text-lg font-semibold text-[#0e1311]">
-            2. Describe Your Product
+      <div className="bg-white shadow-sm rounded-xl border border-[#C0E1D2] mb-6 mx-2 sm:mx-0">
+        <div className="px-3 sm:px-6 py-4 border-b border-[#C0E1D2]/50 flex flex-col sm:flex-row gap-3 sm:justify-between sm:items-center">
+          <h2 className="text-base sm:text-lg font-semibold text-[#0e1311]">
+            2. Deskripsikan Produk Anda
           </h2>
           {process.env.NODE_ENV === 'development' && (
-            <Button type="button" variant="outline" size="sm" onClick={handleFillMockData} className="gap-2 text-[#7DA78C] border-[#C0E1D2] hover:bg-[#7DA78C]/10">
-              <Wand2 className="h-4 w-4" /> Quick Fill
+            <Button type="button" variant="outline" size="sm" onClick={handleFillMockData} className="gap-2 text-[#7DA78C] border-[#C0E1D2] hover:bg-[#7DA78C]/10 w-full sm:w-auto">
+              <Wand2 className="h-4 w-4" /> Isi Cepat
             </Button>
           )}
         </div>
-        <form ref={formRef} onSubmit={handleSubmit} className="p-6 space-y-5">
+        <form ref={formRef} onSubmit={handleSubmit} className="p-3 sm:p-6 space-y-4 sm:space-y-5">
           <FormInput
-            label="Product Name"
+            label="Nama Produk"
             name="productName"
-            placeholder="e.g. AI Content Writer Pro"
+            placeholder="misal: AI Content Writer Pro"
             required
             disabled={isLoading}
           />
 
           <FormTextarea
-            label="Product Description"
+            label="Deskripsi Produk"
             name="description"
-            placeholder="What does your product do? What problems does it solve?"
-            rows={4}
+            placeholder="Apa yang dilakukan produk Anda? Masalah apa yang diselesaikannya?"
+            rows={3}
+            required
+            disabled={isLoading}
+          />
+
+          <FormTextarea
+            label="Fitur Utama"
+            name="features"
+            placeholder="misal: Dukungan 24/7, Aplikasi mobile, Sinkronisasi cloud (pisahkan dengan koma)"
+            rows={2}
+            required
+            disabled={isLoading}
+          />
+
+          <FormTextarea
+            label="USP / Keunggulan Unik"
+            name="usp"
+            placeholder="Apa yang membuat produk Anda lebih baik dari kompetitor?"
+            rows={2}
             required
             disabled={isLoading}
           />
 
           <FormInput
-            label="Target Audience"
+            label="Target Audiens"
             name="audience"
-            placeholder="e.g. Freelance writers, marketing agencies"
+            placeholder="misal: Penulis lepas, agensi pemasaran"
             required
             disabled={isLoading}
           />
@@ -304,7 +377,7 @@ export default function GeneratePage() {
                 htmlFor="tone"
                 className="block text-sm font-medium text-[#0e1311]/70 mb-1"
               >
-                Copywriting Tone
+                Nada Copywriting
               </label>
               <select
                 id="tone"
@@ -312,23 +385,21 @@ export default function GeneratePage() {
                 disabled={isLoading}
                 className="flex h-10 w-full rounded-md border border-[#C0E1D2] bg-white px-3 py-2 text-sm text-[#0e1311] focus:outline-none focus:ring-2 focus:ring-[#7DA78C] focus:border-[#7DA78C] disabled:opacity-50"
               >
-                <option value="professional">Professional & Direct</option>
-                <option value="enthusiastic">Enthusiastic & Energetic</option>
-                <option value="storytelling">Storytelling & Emotional</option>
-                <option value="urgent">Urgent & Persuasive</option>
-                <option value="friendly">Friendly & Conversational</option>
+                <option value="professional">Profesional & Langsung</option>
+                <option value="enthusiastic">Antusias & Energik</option>
+                <option value="storytelling">Bercerita & Emosional</option>
+                <option value="urgent">Mendesak & Persuasif</option>
+                <option value="friendly">Ramah & Percakapan</option>
               </select>
             </div>
 
             <FormInput
-              label="Price (optional)"
+              label="Harga (opsional)"
               name="price"
-              placeholder="e.g. $49/mo or $199 one-time"
+              placeholder="misal: $49/bln atau $199 sekali bayar"
               disabled={isLoading}
             />
           </div>
-
-
 
           {selectedTemplate?.id === 'custom' && (
             <div className="w-full animate-fade-in">
@@ -336,7 +407,7 @@ export default function GeneratePage() {
                 htmlFor="customTheme"
                 className="block text-sm font-medium text-[#0e1311]/70 mb-1"
               >
-                Design Theme Palette (Custom AI)
+                Palet Tema Desain (AI Kustom)
               </label>
               <select
                 id="customTheme"
@@ -345,12 +416,12 @@ export default function GeneratePage() {
                 disabled={isLoading}
                 className="flex h-10 w-full rounded-md border border-[#C0E1D2] bg-white px-3 py-2 text-sm text-[#0e1311] focus:outline-none focus:ring-2 focus:ring-[#7DA78C] focus:border-[#7DA78C] disabled:opacity-50 font-medium"
               >
-                <option value="sage-green">🌿 White & Sage Green</option>
-                <option value="sunset-orange">🌅 Dark & Sunset Orange</option>
-                <option value="ocean-blue">🌊 Ocean Blue & Teal</option>
-                <option value="midnight-purple">🔮 Midnight Purple & Neon Pink</option>
-                <option value="dark-minimal">🖤 Minimalist Monochrome Dark</option>
-                <option value="random">🎲 Surprise Me (Random Colors)</option>
+                <option value="sage-green">🌿 Putih & Hijau Sage</option>
+                <option value="sunset-orange">🌅 Gelap & Oranye Matahari Terbenam</option>
+                <option value="ocean-blue">🌊 Biru Laut & Teal</option>
+                <option value="midnight-purple">🔮 Ungu Tengah Malam & Pink Neon</option>
+                <option value="dark-minimal">🖤 Gelap Minimalis Monokrom</option>
+                <option value="random">🎲 Kejutkan Saya (Warna Acak)</option>
               </select>
             </div>
           )}
@@ -364,7 +435,7 @@ export default function GeneratePage() {
           />
           {isUploading && (
             <p className="text-xs text-[#7DA78C] flex items-center gap-1">
-              <Loader2 className="h-3 w-3 animate-spin" /> Uploading image...
+              <Loader2 className="h-3 w-3 animate-spin" /> Mengunggah gambar...
             </p>
           )}
 
@@ -382,9 +453,9 @@ export default function GeneratePage() {
               type="submit"
               isLoading={isLoading}
               disabled={isUploading}
-              className="px-8"
+              className="w-full sm:w-auto sm:px-8"
             >
-              {isLoading ? 'Generating...' : 'Generate Sales Page'}
+              {isLoading ? 'Sedang Membuat...' : 'Buat Halaman Penjualan'}
             </Button>
           </div>
         </form>
@@ -392,47 +463,48 @@ export default function GeneratePage() {
 
       {/* Generated Preview */}
       {(completion || isLoading) && (
-        <div className="bg-white shadow-lg rounded-xl border border-[#C0E1D2] overflow-hidden">
-          <div className="bg-[#E5EEE4] border-b border-[#C0E1D2] px-6 py-4 flex items-center justify-between">
-            <h2 className="text-lg font-semibold text-[#0e1311] flex items-center gap-2">
+        <div className="bg-white shadow-lg rounded-xl border border-[#C0E1D2] overflow-hidden mx-2 sm:mx-0">
+          <div className="bg-[#E5EEE4] border-b border-[#C0E1D2] px-3 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <h2 className="text-base sm:text-lg font-semibold text-[#0e1311] flex items-center gap-2">
               <Sparkles className="h-5 w-5 text-[#7DA78C]" />
-              3. Generated Preview
+              3. Pratinjau Hasil AI
               {isLoading && (
                 <Loader2 className="ml-2 h-4 w-4 animate-spin text-[#7DA78C]" />
               )}
             </h2>
             {!isLoading && completion && (
-              <div className="flex items-center gap-2">
-                <Button variant="outline" size="sm" onClick={() => setShowFullScreen(true)} className="bg-white text-[#505050]">
-                  🌐 Live Preview
+              <div className="flex flex-wrap items-center gap-2">
+                <Button variant="outline" size="sm" onClick={() => setShowFullScreen(true)} className="bg-white text-[#505050] flex-1 sm:flex-none">
+                  🌐 Pratinjau Langsung
                 </Button>
-                <Button variant="outline" size="sm" onClick={() => setShowRaw(!showRaw)} className="bg-white text-[#505050]">
-                  {showRaw ? 'Hide Code' : 'View Raw Code'}
+                <Button variant="outline" size="sm" onClick={() => setShowRaw(!showRaw)} className="bg-white text-[#505050] flex-1 sm:flex-none">
+                  {showRaw ? 'Sembunyikan Kode' : 'Lihat Kode'}
                 </Button>
                 <Button
                   size="sm"
                   onClick={handleSave}
                   isLoading={isSaving}
-                  className="gap-2"
+                  className="gap-2 w-full sm:w-auto"
                 >
-                  <Save className="h-4 w-4" /> Save & Preview
+                  <Save className="h-4 w-4" /> Simpan & Pratinjau
                 </Button>
               </div>
             )}
           </div>
-          <div className="p-8 bg-gray-50/50">
+          <div className="p-2 sm:p-8 bg-gray-50/50">
             {completion || isLoading ? (
               showRaw ? (
-                <pre className="p-4 bg-[#0e1311] text-green-400 overflow-auto h-[800px] text-xs font-mono rounded-xl border border-[#C0E1D2]">
+                <pre className="p-4 bg-[#0e1311] text-green-400 overflow-auto h-[500px] sm:h-[800px] text-[10px] sm:text-xs font-mono rounded-xl border border-[#C0E1D2]">
                   {completion}
                 </pre>
               ) : (
-                <div className="relative h-[85vh] overflow-y-auto rounded-xl border border-white/10">
+                <div className="relative h-[70vh] sm:h-[85vh] overflow-y-auto rounded-xl border border-white/10 shadow-inner bg-white">
                   <SalesPagePreview
                     parsed={parsed || undefined}
                     isGenerating={isLoading}
                     templateId={selectedTemplate?.componentId}
                     overrides={selectedTemplate?.id === 'custom' && parsed?.json ? {
+                      navbar: (parsed.json as any).navbarCode,
                       hero: (parsed.json as any).heroCode,
                       section: (parsed.json as any).sectionCode,
                       footer: (parsed.json as any).footerCode,
@@ -443,22 +515,23 @@ export default function GeneratePage() {
             ) : (
               <div className="flex items-center justify-center py-12 text-[#505050] gap-2">
                 <Loader2 className="h-5 w-5 animate-spin" />
-                Initializing AI generation...
+                Menginisialisasi pembuatan AI...
               </div>
             )}
           </div>
         </div>
       )}
 
+
       {/* Full Screen Live Preview Modal */}
       {showFullScreen && (
-        <div className="fixed inset-0 z-[9999] bg-black flex flex-col">
+        <div className="fixed inset-0 z-9999 bg-black flex flex-col">
           <div className="bg-[#0e1311] px-6 py-3 flex items-center justify-between border-b border-white/10">
             <div className="text-white font-medium text-sm flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-[#7DA78C]" /> Live Preview Mode
+              <Sparkles className="w-4 h-4 text-[#7DA78C]" /> Mode Pratinjau Langsung
             </div>
             <Button size="sm" variant="outline" onClick={() => setShowFullScreen(false)} className="text-white hover:bg-white/10 border-white/20">
-              ✕ Close Preview
+              ✕ Tutup Pratinjau
             </Button>
           </div>
           <div className="flex-1 w-full overflow-y-auto">

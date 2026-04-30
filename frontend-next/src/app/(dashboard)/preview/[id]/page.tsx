@@ -14,11 +14,14 @@ import { exportToNextjs } from '@/lib/exportNextjs';
 import SalesPagePreview from '@/components/sales/SalesPagePreview';
 import { updateSalesPage } from '@/lib/db';
 import { TEMPLATES } from '@/lib/templates';
+import { FileUpload } from '@/components/ui/FileUpload';
+import { uploadToR2 } from '@/lib/r2';
 
-type EditMode = 'hero' | 'section' | 'footer' | 'json';
+type EditMode = 'navbar' | 'hero' | 'section' | 'footer' | 'json';
 
 const SECTION_TABS: { id: EditMode; label: string; icon: React.ReactNode; description: string }[] = [
-  { id: 'hero', label: 'Hero', icon: <Layout className="w-4 h-4" />, description: 'Edit navbar, hero section, and CTA' },
+  { id: 'navbar', label: 'Navbar', icon: <Layout className="w-4 h-4" />, description: 'Edit branding, links, and navigation' },
+  { id: 'hero', label: 'Hero', icon: <Layout className="w-4 h-4" />, description: 'Edit main hero title, image, and CTA' },
   { id: 'section', label: 'Section', icon: <Type className="w-4 h-4" />, description: 'Edit features, benefits, and content' },
   { id: 'footer', label: 'Footer', icon: <Footprints className="w-4 h-4" />, description: 'Edit footer and bottom CTA' },
   { id: 'json', label: 'JSON Data', icon: <Code2 className="w-4 h-4" />, description: 'Edit text content (headline, CTA, etc.)' },
@@ -42,6 +45,9 @@ export default function PreviewPage() {
   const [activeTab, setActiveTab] = useState<EditMode>('hero');
   const [refreshKey, setRefreshKey] = useState(0);
   const [editStatus, setEditStatus] = useState<string | null>(null);
+  const [referenceUrl, setReferenceUrl] = useState<string | null>(null);
+  const [referencePreview, setReferencePreview] = useState<string | null>(null);
+  const [isUploading, setIsUploading] = useState(false);
 
   useEffect(() => {
     const unsubscribe = auth.onAuthStateChanged(async (currentUser) => {
@@ -78,6 +84,25 @@ export default function PreviewPage() {
     return resolveComponentId(page?.templateUsed);
   }, [page?.templateUsed]);
 
+  const handleFileSelect = async (file: File) => {
+    setReferencePreview(URL.createObjectURL(file));
+    setIsUploading(true);
+    try {
+      const url = await uploadToR2(file);
+      if (url) setReferenceUrl(url);
+    } catch (err) {
+      console.error(err);
+      setEditStatus('❌ Upload failed');
+    } finally {
+      setIsUploading(false);
+    }
+  };
+
+  const clearFile = () => {
+    setReferenceUrl(null);
+    setReferencePreview(null);
+  };
+
   const handleEdit = useCallback(async () => {
     if (!editInstruction || !page || !auth.currentUser || !page.id) return;
     setIsEditing(true);
@@ -109,8 +134,8 @@ export default function PreviewPage() {
         }
       } else {
         // ─── Component Mode: Edit React TSX code ───
-        const sectionKey = activeTab as 'hero' | 'section' | 'footer';
-        const sectionFileName = activeTab.charAt(0).toUpperCase() + activeTab.slice(1); // Hero, Section, Footer
+        const sectionKey = activeTab as 'navbar' | 'hero' | 'section' | 'footer';
+        const sectionFileName = activeTab.charAt(0).toUpperCase() + activeTab.slice(1); // Navbar, Hero, Section, Footer
 
         // Get current code from DB, or let API read from file
         const currentCode = page.componentOverrides?.[sectionKey];
@@ -125,6 +150,7 @@ export default function PreviewPage() {
             instruction: editInstruction,
             currentCode,
             jsonData: parsed?.json,
+            referenceImage: referenceUrl,
           }),
         });
         const data = await res.json();
@@ -171,42 +197,43 @@ export default function PreviewPage() {
   if (!page || !parsed) return null;
 
   return (
-    <div className="max-w-7xl mx-auto pb-16">
+    <div className="max-w-7xl mx-auto pb-16 px-4 sm:px-0">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-8 gap-4">
-        <div>
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between mb-8 gap-6">
+        <div className="w-full lg:w-auto">
           <button
             onClick={() => router.push('/dashboard')}
-            className="flex items-center text-sm font-medium text-[#505050] hover:text-[#0e1311] transition-colors mb-2"
+            className="flex items-center text-xs sm:text-sm font-medium text-[#505050] hover:text-[#0e1311] transition-colors mb-3"
           >
             <ArrowLeft className="mr-1 h-4 w-4" /> Back to Dashboard
           </button>
-          <h1 className="text-2xl font-bold text-[#0e1311] flex items-center gap-2">
-            <Sparkles className="h-6 w-6 text-[#7DA78C]" />
+          <h1 className="text-xl sm:text-2xl font-bold text-[#0e1311] flex items-center gap-2">
+            <Sparkles className="h-5 w-5 sm:h-6 sm:w-6 text-[#7DA78C]" />
             {page.productName}
           </h1>
           {resolvedTemplateId && (
-            <p className="text-xs text-[#7DA78C] mt-1">
+            <p className="text-[10px] sm:text-xs text-[#7DA78C] mt-1">
               Template: {TEMPLATES.find(t => t.componentId === resolvedTemplateId)?.name || resolvedTemplateId}
             </p>
           )}
         </div>
 
-        <div className="flex items-center gap-3">
-          <Button variant="outline" size="sm" onClick={() => window.open(`/live/${page.id}`, '_blank')}>
-            🌐 View Live Page
+        <div className="grid grid-cols-2 sm:flex sm:items-center gap-2 w-full lg:w-auto">
+          <Button variant="outline" size="sm" onClick={() => window.open(`/live/${page.id}`, '_blank')} className="text-xs">
+            🌐 Live Page
           </Button>
-          <Button variant="outline" size="sm" onClick={() => setShowRaw(!showRaw)}>
-            {showRaw ? 'Hide Code' : 'View Raw Code'}
+          <Button variant="outline" size="sm" onClick={() => setShowRaw(!showRaw)} className="text-xs">
+            {showRaw ? 'Hide Code' : 'View Code'}
           </Button>
-          <Button variant="outline" size="sm" onClick={() => exportToNextjs(parsed, page.productName, resolvedTemplateId, page.componentOverrides)}>
-            <Download className="mr-2 h-4 w-4" /> Export Next.js
+          <Button variant="outline" size="sm" onClick={() => exportToNextjs(parsed, page.productName, resolvedTemplateId, page.componentOverrides)} className="text-xs">
+            <Download className="mr-2 h-4 w-4 hidden sm:block" /> Export
           </Button>
-          <Button size="sm" onClick={() => router.push('/generate')}>
-            Generate New
+          <Button size="sm" onClick={() => router.push('/generate')} className="text-xs">
+            New Page
           </Button>
         </div>
       </div>
+
 
       {/* Section Tabs */}
       {resolvedTemplateId && (
@@ -229,34 +256,65 @@ export default function PreviewPage() {
       )}
 
       {/* Edit Bar */}
-      <div className="bg-white p-4 rounded-xl border border-[#C0E1D2] shadow-sm mb-4">
-        <div className="flex items-center gap-4">
-          <Sparkles className="h-5 w-5 text-[#7DA78C] shrink-0" />
-          <div className="flex-1">
-            <input
-              type="text"
-              value={editInstruction}
-              onChange={(e) => setEditInstruction(e.target.value)}
-              placeholder={
-                activeTab === 'json'
-                  ? "Edit text content... e.g. 'Change the headline to something catchier'"
-                  : `Edit ${activeTab} component... e.g. 'Make the background gradient purple' or 'Add a floating animation to the CTA button'`
-              }
-              className="w-full bg-transparent border-none outline-none text-[#0e1311] placeholder:text-gray-400"
-              onKeyDown={(e) => e.key === 'Enter' && handleEdit()}
-              disabled={isEditing}
-            />
+      <div className="bg-white p-3 sm:p-4 rounded-xl border border-[#C0E1D2] shadow-sm mb-4">
+        <div className="flex flex-col gap-4">
+          <div className="flex items-center gap-3 sm:gap-4">
+            <Sparkles className="h-4 w-4 sm:h-5 sm:w-5 text-[#7DA78C] shrink-0" />
+            <div className="flex-1">
+              <input
+                type="text"
+                value={editInstruction}
+                onChange={(e) => setEditInstruction(e.target.value)}
+                placeholder={
+                  activeTab === 'json'
+                    ? "Edit text content..."
+                    : `Edit ${activeTab}...`
+                }
+                className="w-full bg-transparent border-none outline-none text-sm text-[#0e1311] placeholder:text-gray-400"
+                onKeyDown={(e) => e.key === 'Enter' && handleEdit()}
+                disabled={isEditing || isUploading}
+              />
+            </div>
+            <Button 
+              size="sm" 
+              onClick={handleEdit} 
+              isLoading={isEditing || isUploading} 
+              disabled={!editInstruction.trim() && !referenceUrl}
+              className="text-xs px-3 sm:px-4"
+            >
+              {activeTab === 'json' ? 'Edit Data' : `Update`}
+            </Button>
           </div>
-          <Button size="sm" onClick={handleEdit} isLoading={isEditing} disabled={!editInstruction.trim()}>
-            {activeTab === 'json' ? 'Edit Data' : `Edit ${activeTab.charAt(0).toUpperCase() + activeTab.slice(1)}`}
-          </Button>
+          
+          {activeTab !== 'json' && activeTab !== 'navbar' && (
+            <div className="flex flex-col sm:flex-row sm:items-center gap-4 border-t border-[#C0E1D2]/30 pt-4">
+              <div className="flex-1">
+                <p className="text-[10px] sm:text-xs text-[#505050]/60">
+                  {SECTION_TABS.find(t => t.id === activeTab)?.description} — AI will modify code directly.
+                </p>
+              </div>
+              <div className="w-full sm:w-64">
+                <FileUpload 
+                  onFileSelect={handleFileSelect}
+                  previewUrl={referencePreview}
+                  onClear={clearFile}
+                  disabled={isEditing || isUploading}
+                  compact
+                />
+              </div>
+            </div>
+          )}
+
+          {activeTab === 'navbar' && (
+            <div className="border-t border-[#C0E1D2]/30 pt-4">
+              <p className="text-[10px] sm:text-xs text-[#505050]/60">
+                {SECTION_TABS.find(t => t.id === activeTab)?.description} — AI will modify code directly.
+              </p>
+            </div>
+          )}
         </div>
-        {activeTab !== 'json' && (
-          <p className="mt-2 text-xs text-[#505050]/60 ml-9">
-            {SECTION_TABS.find(t => t.id === activeTab)?.description} — AI will modify the React component code directly.
-          </p>
-        )}
       </div>
+
 
       {/* Edit Status */}
       {editStatus && (

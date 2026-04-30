@@ -1,7 +1,7 @@
 'use client';
 
-import React, { useState } from 'react';
-import { Search, Menu, X, Star, Clock, Play } from 'lucide-react';
+import React from 'react';
+import { Star, Clock, Play } from 'lucide-react';
 import type { StructuredSalesData } from '../../../../types';
 
 interface HeroProps {
@@ -9,8 +9,6 @@ interface HeroProps {
 }
 
 export default function Hero({ data }: HeroProps) {
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-
   return (
     <>
       {data.heroImage ? (
@@ -20,22 +18,7 @@ export default function Hero({ data }: HeroProps) {
       )}
       <div className="fixed inset-0 pointer-events-none z-1 backdrop-blur-3xl" style={{ WebkitMaskImage: 'linear-gradient(to top, black 0%, transparent 45%)', maskImage: 'linear-gradient(to top, black 0%, transparent 45%)' }} />
 
-      <header className="w-full flex flex-col min-h-screen relative z-10">
-        <nav className="relative z-50 flex justify-between items-center px-4 sm:px-6 md:px-12 py-4 md:py-6">
-          <div className="text-xl md:text-2xl font-bold tracking-tighter animate-blur-fade-up h-8 md:h-10 flex items-center">{data.brandName?.toUpperCase()}</div>
-          <div className="hidden lg:flex items-center gap-10">
-            {(data.navLinks || []).map((link, i) => (
-              <a key={i} href="#" className="text-sm font-medium text-white hover:text-gray-300 transition-colors animate-blur-fade-up" style={{ animationDelay: `${(i + 1) * 50 + 100}ms` }}>{link}</a>
-            ))}
-          </div>
-          <div className="flex items-center gap-3 md:gap-4">
-            <button className="hidden sm:flex items-center gap-2 rounded-full liquid-glass px-4 md:px-6 py-2 text-sm font-medium animate-blur-fade-up" style={{ animationDelay: '350ms' }}><Search size={18} /><span>Search</span></button>
-            <button className="lg:hidden relative flex items-center justify-center w-10 h-10 rounded-full liquid-glass animate-blur-fade-up" onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}>
-              {isMobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
-            </button>
-          </div>
-        </nav>
-
+      <div className="w-full flex flex-col h-screen relative z-10">
         <div className="flex-1 flex flex-col justify-end px-4 sm:px-6 md:px-12 pb-8 md:pb-16 z-10 w-full mx-auto">
           <div className="flex flex-col md:flex-row items-end gap-8 justify-between w-full">
             <div className="flex-1 w-full relative">
@@ -57,7 +40,7 @@ export default function Hero({ data }: HeroProps) {
             </div>
           </div>
         </div>
-      </header>
+      </div>
     </>
   );
 }

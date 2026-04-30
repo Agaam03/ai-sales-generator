@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans, Schibsted_Grotesk, Inter, Noto_Sans, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { AuthProvider } from "@/context/AuthContext";
@@ -49,20 +49,28 @@ export const metadata: Metadata = {
     "AI-powered sales page generator. Create beautiful, persuasive landing pages in seconds using NVIDIA Nemotron AI.",
 };
 
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 1,
+  userScalable: false,
+};
+
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${jakarta.variable} ${schibsted.variable} ${inter.variable} ${notoSans.variable} ${spaceGrotesk.variable} h-full antialiased`} data-scroll-behavior="smooth">
+    <html lang="en" suppressHydrationWarning className={`${jakarta.variable} ${schibsted.variable} ${inter.variable} ${notoSans.variable} ${spaceGrotesk.variable} h-full antialiased`} data-scroll-behavior="smooth">
       <head>
         <link
           href="https://fonts.googleapis.com/css2?family=Fustat:wght@400;500;600;700&display=swap"
           rel="stylesheet"
         />
       </head>
-      <body className="min-h-full flex flex-col font-sans">
+      <body className="min-h-full flex flex-col font-sans overflow-x-hidden">
         <AuthProvider>{children}</AuthProvider>
       </body>
     </html>

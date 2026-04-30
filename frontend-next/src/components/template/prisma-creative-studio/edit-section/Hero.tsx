@@ -13,7 +13,7 @@ interface HeroProps {
 export default function Hero({ data }: HeroProps) {
   return (
     <section className="h-screen p-4 md:p-6 w-full relative text-[#E1E0CC] bg-black">
-      <div className="w-full h-full relative rounded-[2rem] overflow-hidden bg-[#101010]">
+      <div className="w-full h-full relative rounded-4xl overflow-hidden bg-[#101010]">
         {data.heroImage ? (
           <img 
             src={data.heroImage} 
@@ -30,22 +30,10 @@ export default function Hero({ data }: HeroProps) {
             className="absolute inset-0 w-full h-full object-cover" 
           />
         )}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/60 pointer-events-none" />
-        
-        {/* Navbar */}
-        <nav className="absolute top-0 left-1/2 -translate-x-1/2 bg-black rounded-b-2xl md:rounded-b-3xl px-6 py-1.5 md:py-2 md:px-8 z-10 flex items-center justify-center gap-6 md:gap-12 lg:gap-14 w-max max-w-[95vw] overflow-x-auto no-scrollbar">
-          {(data.navLinks || ["Our story", "Workshops", "Programs", "Inquiries"]).map((item) => (
-            <a 
-              key={item} 
-              href="#" 
-              className="text-[10px] sm:text-xs md:text-sm whitespace-nowrap transition-colors text-[rgba(225,224,204,0.8)] hover:text-[#E1E0CC]"
-            >
-              {item}
-            </a>
-          ))}
-        </nav>
+        <div className="absolute inset-0 bg-linear-to-b from-black/30 via-transparent to-black/60 pointer-events-none" />
         
         {/* Hero Content */}
+
         <div className="absolute bottom-0 left-0 right-0 p-6 md:p-12 lg:p-16 z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:items-end">
             <div className="lg:col-span-8 group relative">

@@ -26,7 +26,7 @@ export function Button({
   };
 
   const sizes = {
-    sm: 'h-8 px-3 text-sm',
+    sm: 'h-7 sm:h-8 px-2 sm:px-3 text-[10px] sm:text-sm',
     md: 'h-10 px-4 py-2',
     lg: 'h-12 px-8 text-lg',
   };

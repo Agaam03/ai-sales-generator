@@ -24,6 +24,7 @@ export async function POST(req: Request) {
     };
 
     return NextResponse.json({
+      navbar: readFile('Navbar'),
       hero: readFile('Hero'),
       section: readFile('Section'),
       footer: readFile('Footer'),

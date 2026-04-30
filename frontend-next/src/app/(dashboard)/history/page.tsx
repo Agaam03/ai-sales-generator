@@ -56,14 +56,15 @@ export default function HistoryPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold text-[#0e1311]">Generation History</h1>
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <h1 className="text-xl md:text-2xl font-bold text-[#0e1311]">Generation History</h1>
         <Link href="/generate">
-          <Button size="sm" className="gap-2">
+          <Button size="sm" className="gap-2 w-full sm:w-auto">
             <Sparkles className="h-4 w-4" /> New Page
           </Button>
         </Link>
       </div>
+
 
       {isLoading ? (
         <div className="bg-white rounded-2xl shadow-sm border border-[#C0E1D2] p-12 text-center">
@@ -92,68 +93,74 @@ export default function HistoryPage() {
                 key={page.id}
                 className="bg-white rounded-2xl shadow-sm border border-[#C0E1D2] p-5 hover:border-[#7DA78C] transition-colors"
               >
-                <div className="flex items-center justify-between gap-5">
-                  {/* Real Website Preview */}
-                  <div className="w-40 h-28 rounded-xl bg-black overflow-hidden relative shrink-0 border border-[#C0E1D2]/60 hidden md:block shadow-sm">
-                    <div className="absolute top-0 left-0 w-[1200px] h-[840px] origin-top-left scale-[0.1333] pointer-events-none transform-[translate3d(0,0,0)]">
-                      {parsed.json && (
-                        <TemplateRenderer templateId={resolvedId} data={parsed.json as any} />
+                <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                  <div className="flex flex-col sm:flex-row sm:items-start gap-4 sm:gap-6 flex-1">
+                    {/* Real Website Preview */}
+                    <div className="w-full sm:w-40 aspect-video rounded-xl bg-black overflow-hidden relative shrink-0 border border-[#C0E1D2]/60 shadow-md">
+                      <div className="absolute top-0 left-0 w-[1440px] h-[810px] origin-top-left scale-[0.25] sm:scale-[0.111] pointer-events-none">
+                        {parsed.json && (
+                          <TemplateRenderer templateId={resolvedId} data={parsed.json as any} />
+                        )}
+                      </div>
+                    </div>
+
+
+
+                    <div className="flex-1 min-w-0">
+                      <h3 className="font-semibold text-[#0e1311] truncate text-base sm:text-lg">
+                        {page.productName}
+                      </h3>
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 mt-1 text-[10px] sm:text-xs">
+                        <span className="text-[#505050]/70 flex items-center gap-1">
+                          <Clock className="h-3 w-3" />
+                          {new Date(page.createdAt).toLocaleDateString('en-US', {
+                            year: 'numeric',
+                            month: 'short',
+                            day: 'numeric',
+                          })}
+                        </span>
+                        {page.inputData?.audience && (
+                          <span className="text-[#505050]/70">
+                            • {page.inputData.audience}
+                          </span>
+                        )}
+                        {page.templateUsed && (
+                          <span className="px-2 py-0.5 rounded-full bg-[#7DA78C]/10 text-[#7DA78C] text-[10px] sm:text-xs font-medium border border-[#7DA78C]/30">
+                            {page.templateUsed}
+                          </span>
+                        )}
+                      </div>
+                      
+                      {/* Only show on desktop/tablet */}
+                      {page.generatedOutput && (
+                        <p className="mt-2 text-xs sm:text-sm text-[#505050]/70 line-clamp-2 hidden sm:block">
+                          {page.generatedOutput.slice(0, 150)}...
+                        </p>
                       )}
                     </div>
                   </div>
 
-                  <div className="flex-1 min-w-0">
-                    <h3 className="font-semibold text-[#0e1311] truncate text-base">
-                      {page.productName}
-                    </h3>
-                  <div className="mt-1 flex items-center flex-wrap gap-3 text-sm text-[#505050]">
-                    <span className="flex items-center gap-1">
-                      <Clock className="h-3.5 w-3.5" />
-                      {new Date(page.createdAt).toLocaleDateString('en-US', {
-                        year: 'numeric',
-                        month: 'short',
-                        day: 'numeric',
-                      })}
-                    </span>
-                    {page.inputData?.audience && (
-                      <span className="text-[#505050]/70">
-                        • {page.inputData.audience}
-                      </span>
-                    )}
-                    {page.templateUsed && (
-                      <span className="px-2 py-0.5 rounded-full bg-[#7DA78C]/10 text-[#7DA78C] text-xs font-medium border border-[#7DA78C]/30">
-                        {page.templateUsed}
-                      </span>
-                    )}
-                  </div>
-                  {page.generatedOutput && (
-                    <p className="mt-2 text-sm text-[#505050]/70 line-clamp-2">
-                      {page.generatedOutput.slice(0, 150)}...
-                    </p>
-                  )}
-                </div>
-
-                <div className="flex items-center gap-2 ml-4 shrink-0">
-                  <Link href={`/preview/${page.id}`}>
-                    <Button variant="outline" size="sm" className="gap-1.5">
-                      <ExternalLink className="h-3.5 w-3.5" /> View
+                  <div className="flex items-center gap-2 shrink-0 justify-end lg:ml-4 pt-4 lg:pt-0 border-t lg:border-0 border-[#C0E1D2]/30">
+                    <Link href={`/preview/${page.id}`} className="flex-1 sm:flex-none">
+                      <Button variant="outline" size="sm" className="gap-1.5 w-full">
+                        <ExternalLink className="h-3.5 w-3.5" /> View
+                      </Button>
+                    </Link>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => handleDelete(page.id!)}
+                      disabled={deletingId === page.id}
+                      className="text-red-500 hover:text-red-700 hover:bg-red-50 px-3"
+                    >
+                      {deletingId === page.id ? (
+                        <Loader2 className="h-4 w-4 animate-spin" />
+                      ) : (
+                        <Trash2 className="h-4 w-4" />
+                      )}
                     </Button>
-                  </Link>
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => handleDelete(page.id!)}
-                    disabled={deletingId === page.id}
-                    className="text-red-500 hover:text-red-700 hover:bg-red-50"
-                  >
-                    {deletingId === page.id ? (
-                      <Loader2 className="h-4 w-4 animate-spin" />
-                    ) : (
-                      <Trash2 className="h-4 w-4" />
-                    )}
-                  </Button>
+                  </div>
                 </div>
-              </div>
               </div>
             );
           })}
@@ -162,3 +169,4 @@ export default function HistoryPage() {
     </div>
   );
 }
+

@@ -3,6 +3,7 @@
  * This is called on the client side via an API route.
  */
 export async function loadTemplateComponents(templateId: string): Promise<{
+  navbar: string;
   hero: string;
   section: string;
   footer: string;

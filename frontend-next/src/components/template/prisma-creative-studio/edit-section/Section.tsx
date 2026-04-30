@@ -78,7 +78,7 @@ export default function Section({ data }: SectionProps) {
                       autoPlay loop muted playsInline
                       className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent pointer-events-none" />
+                    <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/10 to-transparent pointer-events-none" />
                     <div className="absolute bottom-6 left-6 md:bottom-8 md:left-8 text-xl sm:text-2xl font-medium">
                       {feature.title}
                     </div>

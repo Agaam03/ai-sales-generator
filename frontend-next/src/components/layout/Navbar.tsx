@@ -1,13 +1,24 @@
 'use client';
 
-import { Bell } from 'lucide-react';
+import { Bell, Menu as MenuIcon } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 
-export function Navbar() {
+interface NavbarProps {
+  onMenuClick?: () => void;
+}
+
+export function Navbar({ onMenuClick }: NavbarProps) {
   const { user, logout } = useAuth();
 
   return (
-    <header className="h-16 flex items-center px-6 border-b border-[#C0E1D2] bg-white">
+    <header className="h-16 flex items-center px-4 lg:px-6 border-b border-[#C0E1D2] bg-white gap-4">
+      <button 
+        onClick={onMenuClick}
+        className="p-2 text-[#505050] hover:bg-[#E5EEE4] rounded-lg lg:hidden"
+      >
+        <MenuIcon className="h-6 w-6" />
+      </button>
+
       <div className="flex-1" />
 
       <div className="flex items-center space-x-4">

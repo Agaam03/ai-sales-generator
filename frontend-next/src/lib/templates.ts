@@ -64,6 +64,7 @@ export const TEMPLATES: Template[] = [
     gif: "https://motionsites.ai/assets/hero-vex-ventures-preview-BczMFIiw.gif",
     componentId: "vex-ventures",
   },
+/*
   {
     id: "custom",
     name: "Custom AI (Full Design)",
@@ -72,4 +73,6 @@ export const TEMPLATES: Template[] = [
     color: "bg-purple-50 border-purple-200 text-purple-600",
     componentId: "custom",
   },
+*/
+
 ];

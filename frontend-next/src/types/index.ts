@@ -9,6 +9,7 @@ export interface SalesPage {
   /** Stores the edited component TSX code per section */
   componentOverrides?: {
     hero?: string;
+    navbar?: string;
     section?: string;
     footer?: string;
   };
@@ -19,6 +20,7 @@ export interface SalesPageInput {
   productName: string;
   description: string;
   features?: string;
+  usp?: string;
   audience: string;
   tone: string;
   price?: string;
@@ -53,4 +55,5 @@ export interface StructuredSalesData {
   cta: string;
   navLinks: string[];
   heroImage?: string;
+  usp?: string;
 }

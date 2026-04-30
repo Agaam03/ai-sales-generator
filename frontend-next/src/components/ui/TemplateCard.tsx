@@ -34,7 +34,7 @@ export function TemplateCard({
       )}
 
       {/* GIF Banner / Image Placeholder */}
-      <div className="w-full h-32 sm:h-54 bg-gray-100 relative border-b border-[#C0E1D2]/50">
+      <div className="w-full h-24 sm:h-32 md:h-40 lg:h-54 bg-gray-100 relative border-b border-[#C0E1D2]/50">
         {template.gif ? (
           /* eslint-disable-next-line @next/next/no-img-element */
           <img
@@ -45,17 +45,21 @@ export function TemplateCard({
           />
         ) : (
           <div className="w-full h-full flex items-center justify-center bg-[#E5EEE4]">
-            <span className="text-4xl">{template.icon}</span>
+            <span className="text-2xl sm:text-4xl">{template.icon}</span>
           </div>
         )}
       </div>
 
-      <div className="p-4 flex-1 flex flex-col bg-white">
-        <h3 className="font-semibold text-[#0e1311] text-base mb-1">{template.name}</h3>
-        <p className="text-xs text-[#505050] line-clamp-2 leading-relaxed">
+      <div className="p-3 sm:p-4 flex-1 flex flex-col bg-white">
+        <h3 className="font-semibold text-[#0e1311] text-xs sm:text-base mb-1 truncate sm:whitespace-normal">
+          {template.name}
+        </h3>
+        <p className="text-[10px] sm:text-xs text-[#505050] line-clamp-2 leading-tight sm:leading-relaxed">
           {template.description}
         </p>
       </div>
+
+
     </button>
   );
 }

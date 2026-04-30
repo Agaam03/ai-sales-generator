@@ -51,7 +51,7 @@ export function WordsPullUp({ text, className, showAsterisk }: WordsPullUpProps)
             >
               {word}
               {isLastWord && showAsterisk && (
-                <span className="absolute top-[0.65em] -right-[0.3em] text-[0.31em]">
+                <span className="absolute top-[0.65em] right-[-0.3em] text-[0.31em]">
                   *
                 </span>
               )}

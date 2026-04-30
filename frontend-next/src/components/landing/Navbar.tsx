@@ -42,12 +42,12 @@ export const Navbar = () => {
         } else {
           gsap.to(nav, {
             width: "100%",
-            maxWidth: "1440px", // from max-w-[1440px]
+            maxWidth: "1440px",
             marginTop: "0px",
             borderRadius: "0px",
             backgroundColor: "transparent",
             backdropFilter: "blur(0px)",
-            paddingTop: "1.5rem", // py-6 -> 1.5rem
+            paddingTop: "1.5rem",
             paddingBottom: "1.5rem",
             paddingLeft: isMobile ? "1.5rem" : "1.5rem",
             paddingRight: isMobile ? "1.5rem" : "1.5rem",
@@ -60,8 +60,14 @@ export const Navbar = () => {
       }
     };
 
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    const ctx = gsap.context(() => {
+      window.addEventListener("scroll", handleScroll);
+    });
+
+    return () => {
+      ctx.revert();
+      window.removeEventListener("scroll", handleScroll);
+    };
   }, []);
 
   return (
@@ -69,24 +75,24 @@ export const Navbar = () => {
       <div className="fixed top-0 left-0 w-full z-40 flex justify-center pointer-events-none">
         <nav
           ref={navRef}
-          className="pointer-events-auto px-6 py-6 flex items-center justify-between w-full max-w-[1440px] transition-all"
+          className="pointer-events-auto px-4 sm:px-6 py-6 flex items-center justify-between w-full max-w-[1440px] transition-all"
         >
           <a href="#" className="flex items-center gap-2 shrink-0">
-            <div className="w-6 h-6 bg-[var(--foreground)] rounded-sm relative overflow-hidden flex items-center justify-center">
+            <div className="w-6 h-6 bg-(--foreground) rounded-sm relative overflow-hidden flex items-center justify-center">
               <span className="text-white text-xs font-bold leading-none">AI</span>
             </div>
-            <span className="font-semibold text-lg tracking-tight font-display text-[var(--foreground)]">SalesGen</span>
+            <span className="font-semibold text-lg tracking-tight font-display text-(--foreground)">SalesGen</span>
           </a>
 
-          <div className="hidden md:flex items-center gap-8 text-sm font-medium text-[var(--text-secondary)] absolute left-1/2 -translate-x-1/2">
+          <div className="hidden md:flex items-center gap-8 text-sm font-medium text-(--text-secondary) absolute left-1/2 -translate-x-1/2">
             {["Beranda", "Tentang", "Layanan", "Hasil"].map((item) => (
               <a
                 href="#"
                 key={item}
-                className="hover:text-[var(--foreground)] transition-colors relative group cursor-pointer"
+                className="hover:text-(--foreground) transition-colors relative group cursor-pointer"
               >
                 {item}
-                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[var(--sage-accent)] transition-all group-hover:w-full"></span>
+                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-(--sage-accent) transition-all group-hover:w-full"></span>
               </a>
             ))}
           </div>
@@ -94,13 +100,13 @@ export const Navbar = () => {
           <div className="flex items-center gap-4 shrink-0">
             <div className="hidden md:block">
               <Link href="/login">
-                <button className="bg-[var(--foreground)] text-[var(--background)] px-5 py-2.5 rounded-full text-sm font-medium hover:bg-[var(--text-secondary)] transition-colors">
+                <button className="bg-(--foreground) text-(--background) px-5 py-2.5 rounded-full text-sm font-medium hover:bg-(--text-secondary) transition-colors">
                   Login
                 </button>
               </Link>
             </div>
             <button
-              className="md:hidden p-2 text-[var(--foreground)]"
+              className="md:hidden p-2 text-(--foreground)"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label="Menu"
             >
@@ -111,19 +117,19 @@ export const Navbar = () => {
       </div>
  
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-50 bg-[var(--background)] p-6 pt-8 flex flex-col items-center">
+        <div className="fixed inset-0 z-50 bg-(--background) p-6 pt-8 flex flex-col items-center">
           <div className="w-full flex justify-end mb-8">
             <button onClick={() => setMobileMenuOpen(false)}>
-              <X size={28} className="text-[var(--foreground)]" />
+              <X size={28} className="text-(--foreground)" />
             </button>
           </div>
-          <div className="flex flex-col items-center gap-8 text-2xl font-display font-semibold text-[var(--foreground)]">
+          <div className="flex flex-col items-center gap-8 text-2xl font-display font-semibold text-(--foreground)">
             <a href="#" onClick={() => setMobileMenuOpen(false)}>Beranda</a>
             <a href="#" onClick={() => setMobileMenuOpen(false)}>Tentang</a>
             <a href="#" onClick={() => setMobileMenuOpen(false)}>Layanan</a>
             <a href="#" onClick={() => setMobileMenuOpen(false)}>Hasil</a>
             <Link href="/login" className="w-full mt-8" onClick={() => setMobileMenuOpen(false)}>
-              <button className="bg-[var(--foreground)] text-[var(--background)] px-8 py-3 rounded-full text-lg w-full">
+              <button className="bg-(--foreground) text-(--background) px-8 py-3 rounded-full text-lg w-full">
                   Login
               </button>
             </Link>
@@ -133,3 +139,4 @@ export const Navbar = () => {
     </>
   );
 };
+

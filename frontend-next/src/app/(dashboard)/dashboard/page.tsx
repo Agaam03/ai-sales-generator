@@ -33,22 +33,23 @@ export default function DashboardPage() {
   return (
     <div className="space-y-8">
       {/* Welcome Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-[#0e1311]">
+          <h1 className="text-xl md:text-2xl font-bold text-[#0e1311]">
             Welcome back, {user?.displayName?.split(' ')[0] || 'there'}
           </h1>
-          <p className="mt-1 text-sm text-[#505050]">
+          <p className="mt-1 text-xs md:text-sm text-[#505050]">
             Here&apos;s an overview of your generated sales pages.
           </p>
         </div>
         <Link href="/generate">
-          <Button className="gap-2">
+          <Button className="gap-2 w-full sm:w-auto">
             <Sparkles className="h-4 w-4" />
             Generate New Page
           </Button>
         </Link>
       </div>
+
 
       {/* Stats */}
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -92,14 +93,16 @@ export default function DashboardPage() {
           </div>
         </div>
 
-        <div className="bg-[#7DA78C] rounded-2xl shadow-sm p-6 text-white">
-          <div className="flex items-center gap-4">
+        <div className="bg-[#7DA78C] rounded-2xl shadow-sm p-6 text-white relative overflow-hidden group">
+          <div className="absolute -right-4 -top-4 w-24 h-24 bg-white/10 rounded-full blur-2xl group-hover:bg-white/20 transition-all"></div>
+          <div className="flex items-center gap-4 relative z-10">
             <div className="bg-white/20 p-3 rounded-xl">
               <Sparkles className="h-6 w-6 text-white" />
             </div>
             <div>
-              <p className="text-sm font-medium text-white/80">AI Model</p>
-              <p className="text-lg font-bold">Nemotron-3 Super</p>
+              <p className="text-sm font-medium text-white/80">Groq Cloud</p>
+              <p className="text-lg font-bold">Llama 3.3 70B</p>
+              <p className="text-[10px] text-white/60 mt-1">High-speed AI inference for instant generation.</p>
             </div>
           </div>
         </div>

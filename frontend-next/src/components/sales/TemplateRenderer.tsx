@@ -20,6 +20,7 @@ interface TemplateRendererProps {
   data: StructuredSalesData;
   isGenerating?: boolean;
   overrides?: {
+    navbar?: string;
     hero?: string;
     section?: string;
     footer?: string;
@@ -27,7 +28,7 @@ interface TemplateRendererProps {
 }
 
 export default function TemplateRenderer({ templateId, data, overrides, isGenerating }: TemplateRendererProps) {
-  const hasOverrides = !!(overrides && (overrides.hero || overrides.section || overrides.footer));
+  const hasOverrides = !!(overrides && (overrides.navbar || overrides.hero || overrides.section || overrides.footer));
   
   if (hasOverrides) {
     return (
@@ -41,6 +42,7 @@ export default function TemplateRenderer({ templateId, data, overrides, isGenera
       >
         <div className="w-full text-white rounded-xl overflow-hidden shadow-2xl border border-white/10 bg-[#0d1117] transform-[translate3d(0,0,0)]">
           <div className="flex flex-col min-h-screen">
+              {overrides.navbar && <DynamicRenderer code={overrides.navbar} data={data} isGenerating={isGenerating} />}
               {overrides.hero && <DynamicRenderer code={overrides.hero} data={data} isGenerating={isGenerating} />}
               {overrides.section && <DynamicRenderer code={overrides.section} data={data} isGenerating={isGenerating} />}
               {overrides.footer && <DynamicRenderer code={overrides.footer} data={data} isGenerating={isGenerating} />}

@@ -11,6 +11,7 @@ interface SalesPagePreviewProps {
   templateId?: string; // componentId from selected template
   overrides?: {
     hero?: string;
+    navbar?: string;
     section?: string;
     footer?: string;
   };

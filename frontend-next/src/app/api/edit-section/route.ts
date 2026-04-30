@@ -20,7 +20,7 @@ export async function POST(req: Request) {
 
     // ─── Mode: Component (edit React TSX file) ───
     if (mode === 'component') {
-      const { templateId, section, currentCode, jsonData } = body;
+      const { templateId, section, currentCode, jsonData, referenceImage } = body;
 
       if (!templateId || !section) {
         return NextResponse.json({ error: 'Missing templateId or section' }, { status: 400 });
@@ -50,6 +50,8 @@ CURRENT JSON DATA being passed to the component:
 ${JSON.stringify(jsonData || {}, null, 2)}
 \`\`\`
 
+${referenceImage ? `REFERENCE IMAGE TO USE: ${referenceImage}\n(Instruction: Use this image URL to replace existing placeholder images or specifically the main image in this section if requested.)\n` : ''}
+
 USER INSTRUCTION: ${instruction}
 
 IMPORTANT RULES:
@@ -57,7 +59,7 @@ IMPORTANT RULES:
 2. Return ONLY the complete updated TSX file — no markdown backticks, no explanation.
 3. Keep the same export default function signature and props interface.
 4. The component receives \`data: StructuredSalesData\` as its prop — do NOT change this interface.
-5. You may change: Tailwind classes, JSX structure, layout, colors, spacing, animations, text.
+5. You may change: Tailwind classes, JSX structure, layout, colors, spacing, animations, text, and <img> src values.
 6. Keep all existing imports that are needed. Add new lucide-react icons if needed.
 7. The import path for types must stay as: import type { StructuredSalesData } from '../../../../types';
 8. Always start the file with 'use client';
