@@ -1,13 +1,16 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from "react";
-import { Menu, Heart, X, User } from "lucide-react";
+import { Menu, Heart, X, User as UserIcon, LayoutDashboard, LogOut } from "lucide-react";
 import Link from "next/link";
 import gsap from "gsap";
+import { useAuth } from "@/context/AuthContext";
 
 export const Navbar = () => {
   const navRef = useRef<HTMLElement>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { user, logout } = useAuth();
+  const [showUserMenu, setShowUserMenu] = useState(false);
 
   useEffect(() => {
     const nav = navRef.current;
@@ -99,11 +102,59 @@ export const Navbar = () => {
 
           <div className="flex items-center gap-4 shrink-0">
             <div className="hidden md:block">
-              <Link href="/login">
-                <button className="bg-(--foreground) text-(--background) px-5 py-2.5 rounded-full text-sm font-medium hover:bg-(--text-secondary) transition-colors">
-                  Login
-                </button>
-              </Link>
+              {user ? (
+                <div className="relative">
+                  <button 
+                    onClick={() => setShowUserMenu(!showUserMenu)}
+                    className="flex items-center gap-2 p-1 pr-3 rounded-full hover:bg-gray-100 transition-colors border border-gray-200"
+                  >
+                    {user.photoURL ? (
+                      <img 
+                        src={user.photoURL} 
+                        alt={user.displayName || "User"} 
+                        className="w-8 h-8 rounded-full border border-gray-200"
+                        referrerPolicy="no-referrer"
+                      />
+                    ) : (
+                      <div className="w-8 h-8 rounded-full bg-(--sage-accent)/20 flex items-center justify-center text-(--sage-accent)">
+                        <UserIcon size={18} />
+                      </div>
+                    )}
+                    <span className="text-sm font-medium text-(--foreground)">
+                      {user.displayName?.split(' ')[0] || "User"}
+                    </span>
+                  </button>
+
+                  {showUserMenu && (
+                    <div className="absolute right-0 mt-2 w-48 bg-white rounded-2xl shadow-xl border border-gray-100 py-2 z-50 animate-in fade-in slide-in-from-top-2 duration-200">
+                      <Link 
+                        href="/dashboard"
+                        className="flex items-center gap-3 px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
+                        onClick={() => setShowUserMenu(false)}
+                      >
+                        <LayoutDashboard size={16} />
+                        Dashboard
+                      </Link>
+                      <button 
+                        onClick={() => {
+                          logout();
+                          setShowUserMenu(false);
+                        }}
+                        className="w-full flex items-center gap-3 px-4 py-2 text-sm text-red-600 hover:bg-red-50 transition-colors"
+                      >
+                        <LogOut size={16} />
+                        Logout
+                      </button>
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <Link href="/login">
+                  <button className="bg-(--foreground) text-(--background) px-5 py-2.5 rounded-full text-sm font-medium hover:bg-(--text-secondary) transition-colors">
+                    Login
+                  </button>
+                </Link>
+              )}
             </div>
             <button
               className="md:hidden p-2 text-(--foreground)"
@@ -123,20 +174,61 @@ export const Navbar = () => {
               <X size={28} className="text-(--foreground)" />
             </button>
           </div>
-          <div className="flex flex-col items-center gap-8 text-2xl font-display font-semibold text-(--foreground)">
+          <div className="flex flex-col items-center gap-8 text-2xl font-display font-semibold text-(--foreground) w-full">
             <a href="#" onClick={() => setMobileMenuOpen(false)}>Beranda</a>
             <a href="#" onClick={() => setMobileMenuOpen(false)}>Tentang</a>
             <a href="#" onClick={() => setMobileMenuOpen(false)}>Layanan</a>
             <a href="#" onClick={() => setMobileMenuOpen(false)}>Hasil</a>
-            <Link href="/login" className="w-full mt-8" onClick={() => setMobileMenuOpen(false)}>
-              <button className="bg-(--foreground) text-(--background) px-8 py-3 rounded-full text-lg w-full">
-                  Login
-              </button>
-            </Link>
+            
+            <div className="w-full h-px bg-gray-100 my-4"></div>
+            
+            {user ? (
+              <div className="flex flex-col items-center gap-6 w-full">
+                <div className="flex items-center gap-3">
+                   {user.photoURL ? (
+                      <img 
+                        src={user.photoURL} 
+                        alt={user.displayName || "User"} 
+                        className="w-12 h-12 rounded-full border-2 border-(--sage-accent)"
+                        referrerPolicy="no-referrer"
+                      />
+                    ) : (
+                      <div className="w-12 h-12 rounded-full bg-(--sage-accent)/20 flex items-center justify-center text-(--sage-accent)">
+                        <UserIcon size={24} />
+                      </div>
+                    )}
+                    <div className="text-center">
+                      <p className="text-lg font-bold">{user.displayName || "User"}</p>
+                      <p className="text-sm text-gray-500 font-normal">{user.email}</p>
+                    </div>
+                </div>
+                <Link href="/dashboard" className="w-full" onClick={() => setMobileMenuOpen(false)}>
+                  <button className="bg-(--foreground) text-(--background) px-8 py-3 rounded-full text-lg w-full flex items-center justify-center gap-2">
+                    <LayoutDashboard size={20} />
+                    Dashboard
+                  </button>
+                </Link>
+                <button 
+                  onClick={() => {
+                    logout();
+                    setMobileMenuOpen(false);
+                  }}
+                  className="text-red-500 text-lg font-medium flex items-center gap-2"
+                >
+                  <LogOut size={20} />
+                  Logout
+                </button>
+              </div>
+            ) : (
+              <Link href="/login" className="w-full" onClick={() => setMobileMenuOpen(false)}>
+                <button className="bg-(--foreground) text-(--background) px-8 py-3 rounded-full text-lg w-full">
+                    Login
+                </button>
+              </Link>
+            )}
           </div>
         </div>
       )}
     </>
   );
 };
-
