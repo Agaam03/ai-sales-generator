@@ -321,11 +321,9 @@ export default function GeneratePage() {
           <h2 className="text-base sm:text-lg font-semibold text-[#0e1311]">
             2. Deskripsikan Produk Anda
           </h2>
-          {process.env.NODE_ENV === 'development' && (
-            <Button type="button" variant="outline" size="sm" onClick={handleFillMockData} className="gap-2 text-[#7DA78C] border-[#C0E1D2] hover:bg-[#7DA78C]/10 w-full sm:w-auto">
-              <Wand2 className="h-4 w-4" /> Isi Cepat
-            </Button>
-          )}
+          <Button type="button" variant="outline" size="sm" onClick={handleFillMockData} className="gap-2 text-[#7DA78C] border-[#C0E1D2] hover:bg-[#7DA78C]/10 w-full sm:w-auto">
+            <Wand2 className="h-4 w-4" /> Isi Cepat
+          </Button>
         </div>
         <form ref={formRef} onSubmit={handleSubmit} className="p-3 sm:p-6 space-y-4 sm:space-y-5">
           <FormInput
