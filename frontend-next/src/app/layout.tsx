@@ -44,7 +44,7 @@ const notoSans = Noto_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "SalesGenie AI — Generate High-Converting Sales Pages",
+  title: "SalesGen AI — Generate High-Converting Sales Pages",
   description:
     "AI-powered sales page generator. Create beautiful, persuasive landing pages in seconds using NVIDIA Nemotron AI.",
 };
