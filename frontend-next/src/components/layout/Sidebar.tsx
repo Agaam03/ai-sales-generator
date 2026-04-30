@@ -34,14 +34,18 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
         isOpen ? 'translate-x-0' : '-translate-x-full'
       }`}>
         <div className="flex h-16 items-center px-6 border-b border-[#C0E1D2] justify-between">
-          <div className="flex items-center gap-2">
+          <Link 
+            href="/" 
+            className="flex items-center gap-2 hover:opacity-80 transition-opacity"
+            onClick={onClose}
+          >
             <div className="bg-[#7DA78C] p-1.5 rounded-lg">
               <Zap className="h-4 w-4 text-white fill-white" />
             </div>
             <span className="text-[18px] font-bold text-[#0e1311] tracking-tight">
               SalesGen
             </span>
-          </div>
+          </Link>
           {/* Mobile Close Button */}
           <button 
             onClick={onClose}

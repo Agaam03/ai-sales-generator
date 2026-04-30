@@ -1,4 +1,4 @@
-import React from 'react';
+import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 
 export const Hero = () => {
@@ -16,13 +16,17 @@ export const Hero = () => {
             Ubah deskripsi produk menjadi landing page lengkap dalam hitungan detik. Cepat, otomatis, dan didesain untuk konversi tinggi.
           </p>
           <div className="flex flex-wrap items-center gap-3 sm:gap-4">
-            <button className="bg-(--sage-medium)/40 text-(--text-primary) px-6 py-3.5 rounded-full text-sm font-semibold hover:bg-(--sage-medium)/70 transition-colors cursor-pointer">
-              Mulai Gratis
-            </button>
-            <button className="bg-(--foreground) text-(--background) px-6 py-3.5 rounded-full text-sm font-semibold hover:bg-(--text-secondary) transition-colors flex items-center gap-2 group cursor-pointer">
-              Eksplorasi Layanan
-              <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-            </button>
+            <Link href="/generate">
+              <button className="bg-(--sage-medium)/40 text-(--text-primary) px-6 py-3.5 rounded-full text-sm font-semibold hover:bg-(--sage-medium)/70 transition-colors cursor-pointer">
+                Mulai Gratis
+              </button>
+            </Link>
+            <Link href="#services">
+              <button className="bg-(--foreground) text-(--background) px-6 py-3.5 rounded-full text-sm font-semibold hover:bg-(--text-secondary) transition-colors flex items-center gap-2 group cursor-pointer">
+                Eksplorasi Layanan
+                <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+              </button>
+            </Link>
           </div>
 
           {/* Logos */}
